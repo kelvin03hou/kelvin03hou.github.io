@@ -21,10 +21,136 @@
   const dayMapCanvas = document.querySelector("#day-map-canvas");
   const dayMapTitle = document.querySelector("#day-map-title");
   const dayMapStatus = document.querySelector("#day-map-status");
+  const dayMapAttractionList = document.querySelector("#day-map-attraction-list");
   const dayMapButtons = document.querySelectorAll("[data-open-day-map]");
+  const attractionPhotos = {
+    tainanNightMarket: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/The_Garden_Night_Market_in_Tainan_2014-05-29.jpg/960px-The_Garden_Night_Market_in_Tainan_2014-05-29.jpg",
+      alt: "台南花園夜市攤位與人潮",
+      author: "雲端網",
+      source: "https://commons.wikimedia.org/wiki/File:The_Garden_Night_Market_in_Tainan_2014-05-29.jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+    },
+    literatureMuseum: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Side_view_of_the_National_Museum_of_Taiwan_Literature.jpg/960px-Side_view_of_the_National_Museum_of_Taiwan_Literature.jpg",
+      alt: "國立臺灣文學館側面與戶外雕塑",
+      author: "Lchung9779",
+      source: "https://commons.wikimedia.org/wiki/File:Side_view_of_the_National_Museum_of_Taiwan_Literature.jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    hayashiStore: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Hayashi_Department_Store_in_Tainan%2C_Taiwan_%28%E6%9E%97%E7%99%BE%E8%B2%A8%EF%BC%89.jpg/960px-Hayashi_Department_Store_in_Tainan%2C_Taiwan_%28%E6%9E%97%E7%99%BE%E8%B2%A8%EF%BC%89.jpg",
+      alt: "台南林百貨歷史建築外觀",
+      author: "Lchung9779",
+      source: "https://commons.wikimedia.org/wiki/File:Hayashi_Department_Store_in_Tainan,_Taiwan_(林百貨）.jpg",
+      license: "CC0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    chimeiMuseum: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chimei_museum1.jpg/960px-Chimei_museum1.jpg",
+      alt: "奇美博物館戶外阿波羅噴泉",
+      author: "E21201",
+      source: "https://commons.wikimedia.org/wiki/File:Chimei_museum1.jpg",
+      license: "Public domain",
+      licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-self"
+    },
+    pier2: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Pier-2_Art_Center.jpg/960px-Pier-2_Art_Center.jpg",
+      alt: "高雄駁二藝術特區倉庫建築",
+      author: "Anav Rin",
+      source: "https://commons.wikimedia.org/wiki/File:Pier-2_Art_Center.jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+    },
+    musicCenter: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg/960px-Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg",
+      alt: "夜間點燈的高雄流行音樂中心與大港橋",
+      author: "Y.-C. Tsai (Tiouraren)",
+      source: "https://commons.wikimedia.org/wiki/File:Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    domeOfLight: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Dome_of_Light%2C_Kaohsiung%2C_May_2026.jpg/960px-Dome_of_Light%2C_Kaohsiung%2C_May_2026.jpg",
+      alt: "高雄美麗島站光之穹頂",
+      author: "Ralff Nestor Nacor",
+      source: "https://commons.wikimedia.org/wiki/File:Dome_of_Light,_Kaohsiung,_May_2026.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    liuheNightMarket: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Kaohsiung_Liuhe_Night_Street_Market_1.jpg/960px-Kaohsiung_Liuhe_Night_Street_Market_1.jpg",
+      alt: "高雄六合夜市街景",
+      author: "Zairon",
+      source: "https://commons.wikimedia.org/wiki/File:Kaohsiung_Liuhe_Night_Street_Market_1.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    cijinOldStreet: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E6%97%97%E6%B4%A5%E5%8D%80%E6%97%97%E6%B4%A5%E8%80%81%E8%A1%97.jpg/960px-%E6%97%97%E6%B4%A5%E5%8D%80%E6%97%97%E6%B4%A5%E8%80%81%E8%A1%97.jpg",
+      alt: "旗津輪渡站前的旗津老街",
+      author: "雅婕",
+      source: "https://commons.wikimedia.org/wiki/File:旗津區旗津老街.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    kaohsiungLighthouse: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Kaohsiung_Taiwan_Kaohsiung-Lighthouse-01.jpg/960px-Kaohsiung_Taiwan_Kaohsiung-Lighthouse-01.jpg",
+      alt: "旗後山上的高雄燈塔",
+      author: "CEphoto, Uwe Aranas",
+      source: "https://commons.wikimedia.org/wiki/File:Kaohsiung_Taiwan_Kaohsiung-Lighthouse-01.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    cijinTunnel: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%E6%97%97%E6%B4%A5%E9%9A%A7%E9%81%93.jpg/960px-%E6%97%97%E6%B4%A5%E9%9A%A7%E9%81%93.jpg",
+      alt: "旗津隧道入口及海岸景觀",
+      author: "魏琬臻",
+      source: "https://commons.wikimedia.org/wiki/File:旗津隧道.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    cijinCoast: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%E6%97%97%E6%B4%A5%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Cijin_Coast_Park_-_panoramio.jpg/960px-%E6%97%97%E6%B4%A5%E6%B5%B7%E6%B4%8B%E5%85%AC%E5%9C%92_Cijin_Coast_Park_-_panoramio.jpg",
+      alt: "旗津海洋公園海岸景觀",
+      author: "Foxy Who",
+      source: "https://commons.wikimedia.org/wiki/File:旗津海洋公園_Cijin_Coast_Park_-_panoramio.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    cijinRainbowChurch: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/%E3%80%90%E9%AB%98%E9%9B%84%E6%99%AF%E9%BB%9E%E3%80%91%E6%97%97%E6%B4%A5%E5%BD%A9%E8%99%B9%E6%95%99%E5%A0%82_%2831389715851%29.jpg/960px-%E3%80%90%E9%AB%98%E9%9B%84%E6%99%AF%E9%BB%9E%E3%80%91%E6%97%97%E6%B4%A5%E5%BD%A9%E8%99%B9%E6%95%99%E5%A0%82_%2831389715851%29.jpg",
+      alt: "旗津彩虹教堂",
+      author: "fullfen666",
+      source: "https://commons.wikimedia.org/wiki/File:【高雄景點】旗津彩虹教堂_(31389715851).jpg",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    cijinView: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cijin_District_view_from_Mt_QiHou.jpg/960px-Cijin_District_view_from_Mt_QiHou.jpg",
+      alt: "從旗後山遠眺旗津夜景",
+      author: "Peellden",
+      source: "https://commons.wikimedia.org/wiki/File:Cijin_District_view_from_Mt_QiHou.jpg",
+      license: "CC BY 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/"
+    },
+    skmPark: {
+      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SKM_Park_Outlets_at_night_20231220.jpg/960px-SKM_Park_Outlets_at_night_20231220.jpg",
+      alt: "夜間的 SKM Park Outlets 高雄草衙",
+      author: "Cypp0847",
+      source: "https://commons.wikimedia.org/wiki/File:SKM_Park_Outlets_at_night_20231220.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  };
   const dayMaps = {
     "day-01": {
       title: "Day 1 地圖",
+      attractions: [
+        { name: "武聖夜市", description: "台南夜市氛圍參考圖；照片拍攝地為花園夜市，並非武聖夜市。", photo: "tainanNightMarket" }
+      ],
       stops: [
         { name: "港珠澳大橋澳門口岸", coordinates: [22.2017231, 113.5781264] },
         { name: "香港國際機場", coordinates: [22.3125986, 113.9172999] },
@@ -38,6 +164,11 @@
     },
     "day-02": {
       title: "Day 2 地圖",
+      attractions: [
+        { name: "國立臺灣文學館", description: "由日治時期建築改建，館內展出臺灣文學相關典藏與展覽。", photo: "literatureMuseum" },
+        { name: "林百貨", description: "台南代表性的歷史百貨建築，現有文創商店與展覽空間。", photo: "hayashiStore" },
+        { name: "奇美博物館", description: "以藝術、樂器、兵器與自然史典藏聞名，並有戶外園區。", photo: "chimeiMuseum" }
+      ],
       stops: [
         { name: "台南大飯店", coordinates: [22.9970293, 120.2108357] },
         { name: "國立臺灣文學館", coordinates: [22.9918006, 120.2043739] },
@@ -48,6 +179,12 @@
     },
     "day-03": {
       title: "Day 3 地圖",
+      attractions: [
+        { name: "駁二藝術特區", description: "由港區倉庫群活化而成，可漫步欣賞展覽與公共藝術。", photo: "pier2" },
+        { name: "高雄流行音樂中心", description: "港灣旁的流行音樂場館，夜間建築燈光與水岸景色相映。", photo: "musicCenter" },
+        { name: "美麗島站「光之穹頂」", description: "位於捷運美麗島站的公共藝術玻璃穹頂。", photo: "domeOfLight" },
+        { name: "六合夜市", description: "高雄市區夜市，可逛街並依當日營業攤位用餐。", photo: "liuheNightMarket" }
+      ],
       stops: [
         { name: "台南車站", coordinates: [22.9982753, 120.2135435] },
         { name: "高雄車站", coordinates: [22.6394421, 120.304021] },
@@ -61,6 +198,14 @@
     },
     "day-04": {
       title: "Day 4 地圖",
+      attractions: [
+        { name: "旗津老街", description: "鄰近旗津輪渡站，可安排海鮮小吃與伴手禮。", photo: "cijinOldStreet" },
+        { name: "高雄燈塔（旗後燈塔）", description: "旗後山上的白色燈塔，可眺望港口與旗津海岸。", photo: "kaohsiungLighthouse" },
+        { name: "旗津星空隧道", description: "由舊軍事隧道整修而成，步行可穿越旗後山至海岸一側。", photo: "cijinTunnel" },
+        { name: "旗津海水浴場", description: "預留海邊散步時間；配圖為鄰近的旗津海洋公園海岸景觀。", photo: "cijinCoast" },
+        { name: "旗津彩虹教堂", description: "海岸旁的彩色裝置地標，適合停留拍照。", photo: "cijinRainbowChurch" },
+        { name: "旗津海珍珠", description: "海岸地標；配圖為從旗後山遠眺的旗津夜景，並非海珍珠特寫。", photo: "cijinView" }
+      ],
       stops: [
         { name: "興隆居", coordinates: [22.6304199, 120.2936212] },
         { name: "美麗島站", coordinates: [22.63252, 120.30203] },
@@ -81,6 +226,9 @@
     },
     "day-05": {
       title: "Day 5 地圖",
+      attractions: [
+        { name: "SKM Park Outlets 高雄草衙", description: "購物與用餐安排地點，照片呈現園區夜間外觀。", photo: "skmPark" }
+      ],
       stops: [
         { name: "喜迎旅店", coordinates: [22.6302, 120.298] },
         { name: "SKM Park Outlets 高雄草衙", coordinates: [22.5829532, 120.329191] },
@@ -90,6 +238,47 @@
         { name: "港珠澳大橋澳門口岸", coordinates: [22.2017231, 113.5781264] }
       ]
     }
+  };
+
+  const renderDayMapAttractions = (attractions = []) => {
+    if (!dayMapAttractionList) return;
+    dayMapAttractionList.replaceChildren();
+    attractions.forEach((attraction) => {
+      const photo = attractionPhotos[attraction.photo];
+      if (!photo) {
+        console.error(`找不到景點照片資料：${attraction.photo}`);
+        return;
+      }
+      const card = document.createElement("article");
+      card.className = "day-map-attraction-card";
+      const image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      const copy = document.createElement("div");
+      copy.className = "day-map-attraction-copy";
+      const title = document.createElement("h4");
+      title.textContent = attraction.name;
+      const description = document.createElement("p");
+      description.textContent = attraction.description;
+      const attribution = document.createElement("div");
+      attribution.className = "day-map-attribution";
+      const sourceLink = document.createElement("a");
+      sourceLink.href = photo.source;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = `圖片：${photo.author}`;
+      const licenseLink = document.createElement("a");
+      licenseLink.href = photo.licenseUrl;
+      licenseLink.target = "_blank";
+      licenseLink.rel = "noopener noreferrer";
+      licenseLink.textContent = photo.license;
+      attribution.append(sourceLink, document.createTextNode(" · "), licenseLink);
+      copy.append(title, description, attribution);
+      card.append(image, copy);
+      dayMapAttractionList.append(card);
+    });
   };
 
   if (dayMapDialog && dayMapCanvas && dayMapTitle) {
@@ -106,6 +295,7 @@
           const dayMap = dayMaps[button.dataset.openDayMap];
           if (!dayMap) return;
           dayMapTitle.textContent = dayMap.title;
+          renderDayMapAttractions(dayMap.attractions);
           if (!dayMapDialog.open) dayMapDialog.showModal();
           if (!map) {
             map = leaflet.map(dayMapCanvas, { scrollWheelZoom: false });

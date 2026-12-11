@@ -95,12 +95,25 @@ button, select { cursor: pointer; }
 .day-map-button { min-height: 34px; margin-top: 14px; padding: 5px 13px; border: 1px solid #cbd8cd; border-radius: 4px; color: var(--green-dark); background: #f7faf7; font-size: .82rem; font-weight: 700; }
 .day-map-button:hover { border-color: var(--green); color: white; background: var(--green); }
 .day-map-button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.day-map-dialog { width: min(900px, calc(100% - 24px)); max-width: 900px; max-height: min(88vh, 760px); padding: 0; border: 0; color: var(--ink); background: var(--cream); box-shadow: 0 20px 70px #112c2480; }
+.day-map-dialog { width: min(900px, calc(100% - 24px)); max-width: 900px; max-height: min(88vh, 820px); padding: 0; border: 0; color: var(--ink); background: var(--cream); box-shadow: 0 20px 70px #112c2480; }
 .day-map-dialog::backdrop { background: #0c211ccc; }
 .day-map-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .day-map-dialog-header h2 { margin: 0; color: var(--green); font-size: 1.35rem; }
-.day-map-canvas { height: min(62vh, 560px); min-height: 300px; background: #e0e8df; }
+.day-map-canvas { height: min(40vh, 350px); min-height: 270px; background: #e0e8df; }
 .day-map-dialog .map-note { margin: 8px 20px 14px; }
+.day-map-attractions { padding: 0 20px 20px; }
+.day-map-attractions-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.day-map-attractions-header h3 { margin: 0; color: var(--green-dark); font-size: 1rem; }
+.day-map-attractions-header span { color: var(--muted); font-size: .75rem; }
+.day-map-attraction-list { display: grid; grid-auto-columns: minmax(220px, 250px); grid-auto-flow: column; gap: 12px; overflow-x: auto; padding: 0 0 10px; scroll-snap-type: x mandatory; scrollbar-color: #9eafa2 #e8ece6; }
+.day-map-attraction-list:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.day-map-attraction-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: white; scroll-snap-align: start; }
+.day-map-attraction-card img { display: block; width: 100%; height: 140px; object-fit: cover; background: #e0e8df; }
+.day-map-attraction-copy { padding: 11px 12px 12px; }
+.day-map-attraction-copy h4 { margin: 0 0 5px; color: var(--green-dark); font-size: .92rem; line-height: 1.4; }
+.day-map-attraction-copy p { min-height: 3.2em; margin: 0; color: var(--muted); font-size: .77rem; line-height: 1.55; }
+.day-map-attribution { display: flex; flex-wrap: wrap; gap: 0 5px; margin-top: 8px; color: var(--muted); font-size: .68rem; line-height: 1.45; }
+.day-map-attribution a { color: var(--green); text-underline-offset: 2px; }
 .day-map-marker { border: 0; background: transparent; }
 .day-map-marker span { display: grid; width: 30px; height: 30px; place-items: center; border: 2px solid white; border-radius: 50%; color: white; background: var(--green); box-shadow: 0 1px 5px #0006; font-size: .8rem; font-weight: 800; }
 .itinerary-date { display: flex; flex-direction: column; align-items: start; color: var(--green); }
@@ -195,7 +208,9 @@ button, select { cursor: pointer; }
   .page-main > .section { padding: 44px 20px; }
   .flight-grid, .stay-grid, .baggage-grid, .checklist-groups { grid-template-columns: 1fr; }
   .itinerary-day { grid-template-columns: 1fr; gap: 20px; padding: 21px 17px; }
-  .day-map-canvas { height: 58vh; min-height: 260px; }
+  .day-map-canvas { height: min(32vh, 270px); min-height: 220px; }
+  .day-map-attractions { padding: 0 14px 14px; }
+  .day-map-attraction-list { grid-auto-columns: minmax(205px, 78vw); }
   .itinerary-date { display: grid; grid-template-columns: auto auto; column-gap: 12px; }
   .itinerary-date small { grid-column: 1 / -1; }
   .timeline > div { grid-template-columns: 88px 1fr; gap: 8px; padding-left: 17px; }
