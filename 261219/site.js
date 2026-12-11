@@ -17,85 +17,137 @@
     });
   }
 
-  const dayOneMapElement = document.querySelector("#day1-osm-map");
-  if (dayOneMapElement) {
-    const mapStatus = document.querySelector("#day1-map-status");
+  const dayMapDialog = document.querySelector("#day-map-dialog");
+  const dayMapCanvas = document.querySelector("#day-map-canvas");
+  const dayMapTitle = document.querySelector("#day-map-title");
+  const dayMapStatus = document.querySelector("#day-map-status");
+  const dayMapButtons = document.querySelectorAll("[data-open-day-map]");
+  const dayMaps = {
+    "day-01": {
+      title: "Day 1 地圖",
+      stops: [
+        { name: "港珠澳大橋澳門口岸", coordinates: [22.2017231, 113.5781264] },
+        { name: "香港國際機場", coordinates: [22.3125986, 113.9172999] },
+        { name: "高雄國際機場", coordinates: [22.5750233, 120.3518671] },
+        { name: "高雄車站", coordinates: [22.6394421, 120.304021] },
+        { name: "台南車站", coordinates: [22.9982753, 120.2135435] },
+        { name: "台南大飯店", coordinates: [22.9970293, 120.2108357] },
+        { name: "阿蓮牛肉湯", coordinates: [22.9948553, 120.205401] },
+        { name: "武聖夜市", coordinates: [23.0040409, 120.1905107] }
+      ]
+    },
+    "day-02": {
+      title: "Day 2 地圖",
+      stops: [
+        { name: "台南大飯店", coordinates: [22.9970293, 120.2108357] },
+        { name: "國立臺灣文學館", coordinates: [22.9918006, 120.2043739] },
+        { name: "林百貨", coordinates: [22.9917101, 120.2025267] },
+        { name: "奇美博物館", coordinates: [22.9344589, 120.226462] },
+        { name: "南紡購物中心", coordinates: [22.9911067, 120.2330381] }
+      ]
+    },
+    "day-03": {
+      title: "Day 3 地圖",
+      stops: [
+        { name: "台南車站", coordinates: [22.9982753, 120.2135435] },
+        { name: "高雄車站", coordinates: [22.6394421, 120.304021] },
+        { name: "O4 前金站", coordinates: [22.6289683, 120.2946284] },
+        { name: "喜迎旅店", coordinates: [22.6302, 120.298] },
+        { name: "駁二藝術特區", coordinates: [22.619526, 120.2816179] },
+        { name: "高雄流行音樂中心", coordinates: [22.6183599, 120.2921417] },
+        { name: "美麗島站「光之穹頂」", coordinates: [22.63252, 120.30203] },
+        { name: "六合夜市", coordinates: [22.632315, 120.2998114] }
+      ]
+    },
+    "day-04": {
+      title: "Day 4 地圖",
+      stops: [
+        { name: "興隆居", coordinates: [22.6304199, 120.2936212] },
+        { name: "美麗島站", coordinates: [22.63252, 120.30203] },
+        { name: "哈瑪星站", coordinates: [22.6195, 120.274] },
+        { name: "鼓山輪渡站", coordinates: [22.6198948, 120.2700121] },
+        { name: "旗津輪渡站", coordinates: [22.6139102, 120.2697572] },
+        { name: "旗津老街", coordinates: [22.6132587, 120.2685789] },
+        { name: "高雄燈塔（旗後燈塔）", coordinates: [22.6142256, 120.2671891] },
+        { name: "旗津星空隧道", coordinates: [22.6128856, 120.2641397] },
+        { name: "旗津海水浴場", coordinates: [22.6071214, 120.2690771] },
+        { name: "旗津彩虹教堂", coordinates: [22.6022647, 120.2733979] },
+        { name: "旗津海珍珠", coordinates: [22.5996252, 120.2758609] },
+        { name: "旗津輪渡站", coordinates: [22.6139102, 120.2697572] },
+        { name: "鼓山輪渡站", coordinates: [22.6198948, 120.2700121] },
+        { name: "駁二大義倉庫", coordinates: [22.619526, 120.2816179] },
+        { name: "喜迎旅店", coordinates: [22.6302, 120.298] }
+      ]
+    },
+    "day-05": {
+      title: "Day 5 地圖",
+      stops: [
+        { name: "喜迎旅店", coordinates: [22.6302, 120.298] },
+        { name: "SKM Park Outlets 高雄草衙", coordinates: [22.5829532, 120.329191] },
+        { name: "捷運草衙站", coordinates: [22.5805, 120.3335] },
+        { name: "高雄國際機場", coordinates: [22.5750233, 120.3518671] },
+        { name: "香港國際機場", coordinates: [22.3125986, 113.9172999] },
+        { name: "港珠澳大橋澳門口岸", coordinates: [22.2017231, 113.5781264] }
+      ]
+    }
+  };
+
+  if (dayMapDialog && dayMapCanvas && dayMapTitle) {
     const leaflet = window.L;
     if (!leaflet) {
-      if (mapStatus) mapStatus.textContent = "地圖元件無法載入，請參照下方行程表查看停靠點。";
+      dayMapButtons.forEach((button) => { button.disabled = true; });
+      if (dayMapStatus) dayMapStatus.textContent = "地圖元件無法載入。";
     } else {
-      const stops = [
-        { coordinates: [22.2017231, 113.5781264] },
-        { coordinates: [22.3125986, 113.9172999] },
-        { coordinates: [22.5750233, 120.3518671] },
-        { coordinates: [22.6394421, 120.304021] },
-        { coordinates: [22.9982753, 120.2135435] },
-        { coordinates: [22.9970293, 120.2108357] },
-        { coordinates: [22.9948553, 120.205401] },
-        { coordinates: [23.0040409, 120.1905107] }
-      ];
-      const map = leaflet.map(dayOneMapElement, { scrollWheelZoom: false });
-      const tiles = leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
-      });
-      tiles.on("load", () => {
-        if (mapStatus) mapStatus.hidden = true;
-      });
-      tiles.addTo(map);
-
-      const legs = [
-        { from: 0, to: 1, color: "#547a57", dashArray: "7 6" },
-        { from: 1, to: 2, color: "#8062a8", dashArray: "10 8" },
-        { from: 2, to: 3, color: "#178b8f", dashArray: "2 6" },
-        { from: 3, to: 4, color: "#d07836" },
-        { from: 4, to: 5, color: "#718078", dashArray: "2 6" },
-        { from: 5, to: 6, color: "#718078", dashArray: "2 6" },
-        { from: 6, to: 7, color: "#718078", dashArray: "2 6" }
-      ];
-      legs.forEach((leg) => {
-        leaflet.polyline([stops[leg.from].coordinates, stops[leg.to].coordinates], {
-          color: leg.color,
-          dashArray: leg.dashArray,
-          opacity: 0.85,
-          weight: 3
-        }).addTo(map);
-      });
-
-      stops.forEach((stop, index) => {
-        const marker = leaflet.marker(stop.coordinates, {
-          icon: leaflet.divIcon({
-            className: "day1-map-marker",
-            html: `<span>${index + 1}</span>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
-          })
-        });
-        const [latitude, longitude] = stop.coordinates;
-        marker.bindPopup(
-          `<a href="https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}" target="_blank" rel="noopener noreferrer">在 OpenStreetMap 開啟</a>`
-        );
-        marker.addTo(map);
-      });
-
-      const allStopsBounds = leaflet.latLngBounds(stops.map((stop) => stop.coordinates));
-      const kaohsiungStopsBounds = leaflet.latLngBounds(stops.slice(2, 4).map((stop) => stop.coordinates));
-      const tainanStopsBounds = leaflet.latLngBounds(stops.slice(4).map((stop) => stop.coordinates));
-      const mapViewButtons = document.querySelectorAll("[data-day1-map-view]");
-      map.fitBounds(allStopsBounds, { maxZoom: 6, padding: [28, 28] });
-      mapViewButtons.forEach((button) => {
+      let map;
+      let routeLayer;
+      let stopLayer;
+      dayMapButtons.forEach((button) => {
         button.addEventListener("click", () => {
-          const isKaohsiungView = button.dataset.day1MapView === "kaohsiung";
-          const isTainanView = button.dataset.day1MapView === "tainan";
-          const bounds = isTainanView ? tainanStopsBounds : isKaohsiungView ? kaohsiungStopsBounds : allStopsBounds;
-          map.fitBounds(bounds, {
-            maxZoom: isTainanView ? 14 : isKaohsiungView ? 13 : 6,
-            padding: [28, 28]
+          const dayMap = dayMaps[button.dataset.openDayMap];
+          if (!dayMap) return;
+          dayMapTitle.textContent = dayMap.title;
+          if (!dayMapDialog.open) dayMapDialog.showModal();
+          if (!map) {
+            map = leaflet.map(dayMapCanvas, { scrollWheelZoom: false });
+            routeLayer = leaflet.layerGroup().addTo(map);
+            stopLayer = leaflet.layerGroup().addTo(map);
+            const tiles = leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+              maxZoom: 19
+            });
+            tiles.on("load", () => {
+              if (dayMapStatus) dayMapStatus.hidden = true;
+            });
+            tiles.addTo(map);
+          }
+          routeLayer.clearLayers();
+          stopLayer.clearLayers();
+          const coordinates = dayMap.stops.map((stop) => stop.coordinates);
+          leaflet.polyline(coordinates, { color: "#547a57", opacity: 0.85, weight: 3 }).addTo(routeLayer);
+          dayMap.stops.forEach((stop, index) => {
+            const marker = leaflet.marker(stop.coordinates, {
+              icon: leaflet.divIcon({
+                className: "day-map-marker",
+                html: `<span>${index + 1}</span>`,
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+              })
+            });
+            const [latitude, longitude] = stop.coordinates;
+            marker.bindPopup(
+              `<strong>${stop.name}</strong><br><a href="https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}" target="_blank" rel="noopener noreferrer">在 OpenStreetMap 開啟</a>`
+            );
+            marker.addTo(stopLayer);
           });
-          mapViewButtons.forEach((viewButton) => {
-            viewButton.setAttribute("aria-pressed", String(viewButton === button));
+          requestAnimationFrame(() => {
+            map.invalidateSize();
+            map.fitBounds(leaflet.latLngBounds(coordinates), { maxZoom: 13, padding: [24, 24] });
           });
         });
+      });
+      dayMapDialog.querySelector("[data-close-day-map]")?.addEventListener("click", () => dayMapDialog.close());
+      dayMapDialog.addEventListener("click", (event) => {
+        if (event.target === dayMapDialog) dayMapDialog.close();
       });
     }
   }

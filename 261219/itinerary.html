@@ -27,43 +27,27 @@
     </section>
     <section class="section itinerary-days">
       <article class="itinerary-day">
-        <div class="itinerary-date"><span>DAY 01</span><strong>12/19</strong><small>星期六 · 澳門 → 香港 → 高雄 → 台南</small></div>
-        <div class="itinerary-content">
-          <section class="day1-map-section" aria-labelledby="day1-map-title">
-            <div class="day1-map-heading">
-              <div><p class="eyebrow">OPENSTREETMAP</p><h2 id="day1-map-title">Day 1 路線圖</h2></div>
-              <div class="day1-map-controls" role="group" aria-label="選擇地圖範圍">
-                <button type="button" data-day1-map-view="overview" aria-pressed="true">全程路線</button>
-                <button type="button" data-day1-map-view="kaohsiung" aria-pressed="false">高雄市區</button>
-                <button type="button" data-day1-map-view="tainan" aria-pressed="false">台南市區</button>
-              </div>
-            </div>
-          <div id="day1-osm-map" class="day1-osm-map" role="region" aria-label="Day 1 OpenStreetMap 路線圖"></div>
-          <p id="day1-map-status" class="map-note" aria-live="polite">正在載入 OpenStreetMap 地圖…</p>
-          <ul class="day1-map-key" aria-label="路線圖圖例">
-            <li><span class="day1-route-swatch crossborder"></span>跨境交通</li>
-            <li><span class="day1-route-swatch flight"></span>航班</li>
-            <li><span class="day1-route-swatch metro"></span>捷運</li>
-            <li><span class="day1-route-swatch rail"></span>台鐵</li>
-            <li><span class="day1-route-swatch city"></span>台南市區行程</li>
-          </ul>
-          <p class="map-note">底圖來自 OpenStreetMap。連線僅表示行程順序，不是實際道路、航線或導航路徑；「台南市區」可放大查看路線。</p>
-          </section>
-          <div class="timeline">
-            <div data-map-places="港珠澳大橋澳門口岸" data-tags="口岸"><time>08:00</time><p><strong>港珠澳大橋澳門口岸</strong><br>集合出發，準備跨境前往香港。</p></div>
-            <div data-map-places="香港國際機場" data-tags="交通"><time>09:00–10:30</time><p><strong>前往香港國際機場</strong><br>搭乘金巴／跨境交通前往機場。</p></div>
-            <div data-map-places="香港國際機場 HKG" data-tags="機場"><time>10:40 前</time><p><strong>香港國際機場 HKG</strong><br>辦理登機、行李託運及相關離境手續；請以航空公司指示為準。</p></div>
-            <div data-tags="航班"><time>12:45–14:10</time><p><strong>UO132｜HKG → KHH</strong><br>香港快運航空飛往高雄。</p></div>
-            <div data-map-places="高雄國際機場|高雄車站" data-tags="捷運"><time>14:50–15:30</time><p><strong>高雄國際機場 → 高雄車站</strong><br>搭乘高雄捷運紅線前往高雄車站。</p></div>
-            <div data-map-places="高雄車站|台南車站" data-tags="台鐵"><time>15:30–16:30</time><p><strong>高雄車站 → 台南車站</strong><br>轉乘台鐵前往台南。</p></div>
-            <div data-map-places="台南大飯店" data-tags="酒店"><time>16:30–17:30</time><p><strong>台南大飯店</strong><br>辦理入住及休息。</p></div>
-            <div data-map-places="阿蓮牛肉湯 台南" data-tags="美食"><time>18:00–19:00</time><p><strong>晚餐：阿蓮牛肉湯</strong><br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="a-lien-beef-soup">查看攻略 ↗</button></p></div>
-            <div data-map-places="武聖夜市 台南" data-tags="夜市|美食"><time>19:30–21:30</time><p><strong>武聖夜市</strong><br>夜市僅週三、週六營業，請出發前確認。<br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="wu-sheng-night-market">查看攻略 ↗</button></p></div>
-          </div>
+        <div class="itinerary-date">
+          <span>DAY 01</span><strong>12/19</strong><small>星期六 · 澳門 → 香港 → 高雄 → 台南</small>
+          <button class="day-map-button" type="button" data-open-day-map="day-01" aria-label="開啟 Day 1 地圖">地圖</button>
+        </div>
+        <div class="timeline">
+          <div data-map-places="港珠澳大橋澳門口岸" data-tags="口岸"><time>08:00</time><p><strong>港珠澳大橋澳門口岸</strong><br>集合出發，準備跨境前往香港。</p></div>
+          <div data-map-places="香港國際機場" data-tags="交通"><time>09:00–10:30</time><p><strong>前往香港國際機場</strong><br>搭乘金巴／跨境交通前往機場。</p></div>
+          <div data-map-places="香港國際機場 HKG" data-tags="機場"><time>10:40 前</time><p><strong>香港國際機場 HKG</strong><br>辦理登機、行李託運及相關離境手續；請以航空公司指示為準。</p></div>
+          <div data-tags="航班"><time>12:45–14:10</time><p><strong>UO132｜HKG → KHH</strong><br>香港快運航空飛往高雄。</p></div>
+          <div data-map-places="高雄國際機場|高雄車站" data-tags="捷運"><time>14:50–15:30</time><p><strong>高雄國際機場 → 高雄車站</strong><br>搭乘高雄捷運紅線前往高雄車站。</p></div>
+          <div data-map-places="高雄車站|台南車站" data-tags="台鐵"><time>15:30–16:30</time><p><strong>高雄車站 → 台南車站</strong><br>轉乘台鐵前往台南。</p></div>
+          <div data-map-places="台南大飯店" data-tags="酒店"><time>16:30–17:30</time><p><strong>台南大飯店</strong><br>辦理入住及休息。</p></div>
+          <div data-map-places="阿蓮牛肉湯 台南" data-tags="美食"><time>18:00–19:00</time><p><strong>晚餐：阿蓮牛肉湯</strong><br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="a-lien-beef-soup">查看攻略 ↗</button></p></div>
+          <div data-map-places="武聖夜市 台南" data-tags="夜市|美食"><time>19:30–21:30</time><p><strong>武聖夜市</strong><br>夜市僅週三、週六營業，請出發前確認。<br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="wu-sheng-night-market">查看攻略 ↗</button></p></div>
         </div>
       </article>
       <article class="itinerary-day">
-        <div class="itinerary-date"><span>DAY 02</span><strong>12/20</strong><small>星期日 · 台南文化與博物館</small></div>
+        <div class="itinerary-date">
+          <span>DAY 02</span><strong>12/20</strong><small>星期日 · 台南文化與博物館</small>
+          <button class="day-map-button" type="button" data-open-day-map="day-02" aria-label="開啟 Day 2 地圖">地圖</button>
+        </div>
         <div class="timeline">
           <div data-tags="美食"><time>09:00–10:00</time><p><strong>飯店周邊早餐</strong><br>便利商店或附近早餐店。</p></div>
           <div data-map-places="國立臺灣文學館" data-tags="景點"><time>10:00–11:00</time><p><strong>國立臺灣文學館</strong><br>參觀文學展覽。</p></div>
@@ -76,7 +60,10 @@
         </div>
       </article>
       <article class="itinerary-day">
-        <div class="itinerary-date"><span>DAY 03</span><strong>12/21</strong><small>星期一 · 台南 → 高雄</small></div>
+        <div class="itinerary-date">
+          <span>DAY 03</span><strong>12/21</strong><small>星期一 · 台南 → 高雄</small>
+          <button class="day-map-button" type="button" data-open-day-map="day-03" aria-label="開啟 Day 3 地圖">地圖</button>
+        </div>
         <div class="timeline">
           <div data-map-places="活力早餐店 高雄" data-tags="美食"><time>09:00–10:30</time><p><strong>活力早餐店</strong><br>素食選擇，請到店確認供應情況。</p></div>
           <div data-map-places="台南大飯店" data-tags="酒店"><time>11:00</time><p><strong>台南大飯店退房</strong></p></div>
@@ -91,7 +78,10 @@
         </div>
       </article>
       <article class="itinerary-day">
-        <div class="itinerary-date"><span>DAY 04</span><strong>12/22</strong><small>星期二 · 旗津海港與駁二</small></div>
+        <div class="itinerary-date">
+          <span>DAY 04</span><strong>12/22</strong><small>星期二 · 旗津海港與駁二</small>
+          <button class="day-map-button" type="button" data-open-day-map="day-04" aria-label="開啟 Day 4 地圖">地圖</button>
+        </div>
         <div class="timeline">
           <div data-tags="美食"><time>09:00–10:00</time><p><strong>早餐：興隆居</strong><br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="xing-long-ju">查看攻略 ↗</button></p></div>
           <div data-map-places="美麗島站|哈瑪星" data-tags="捷運"><time>10:00–10:30</time><p><strong>美麗島站 → 哈瑪星站</strong><br>搭乘高雄捷運橘線至哈瑪星站。</p></div>
@@ -114,7 +104,10 @@
         </div>
       </article>
       <article class="itinerary-day">
-        <div class="itinerary-date"><span>DAY 05</span><strong>12/23</strong><small>星期三 · 高雄 → 香港 → 澳門</small></div>
+        <div class="itinerary-date">
+          <span>DAY 05</span><strong>12/23</strong><small>星期三 · 高雄 → 香港 → 澳門</small>
+          <button class="day-map-button" type="button" data-open-day-map="day-05" aria-label="開啟 Day 5 地圖">地圖</button>
+        </div>
         <div class="timeline">
           <div data-tags="美食"><time>09:00–10:00</time><p><strong>早餐：美玲早餐店</strong><br><button class="itinerary-guide-button" type="button" data-open-guide data-guide-id="mei-ling-breakfast">查看攻略 ↗</button></p></div>
           <div data-map-places="喜迎旅店 高雄" data-tags="酒店"><time>11:00</time><p><strong>喜迎旅店退房</strong><br>整理行李並確認寄存安排。</p></div>
@@ -127,6 +120,14 @@
     </section>
   </main>
   <footer class="site-footer"><span>2026 台南・高雄聖誕五日遊</span><span>時刻及營業資訊請以官方最新公告為準</span></footer>
+  <dialog class="day-map-dialog" id="day-map-dialog" aria-labelledby="day-map-title">
+    <div class="day-map-dialog-header">
+      <h2 id="day-map-title">行程地圖</h2>
+      <button class="dialog-close" type="button" aria-label="關閉地圖" data-close-day-map>×</button>
+    </div>
+    <div id="day-map-canvas" class="day-map-canvas" role="region" aria-label="OpenStreetMap 行程地圖"></div>
+    <p id="day-map-status" class="map-note" aria-live="polite">地圖載入中…</p>
+  </dialog>
   <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
     <div class="dialog-top">
       <div><p class="eyebrow">FOOD NOTES</p><h2 id="guide-title">景點攻略</h2></div>
