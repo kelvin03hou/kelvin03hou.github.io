@@ -87,22 +87,6 @@
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
     },
-    domeOfLight: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Dome_of_Light%2C_Kaohsiung%2C_May_2026.jpg/960px-Dome_of_Light%2C_Kaohsiung%2C_May_2026.jpg",
-      alt: "高雄美麗島站光之穹頂",
-      author: "Ralff Nestor Nacor",
-      source: "https://commons.wikimedia.org/wiki/File:Dome_of_Light,_Kaohsiung,_May_2026.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-    },
-    liuheNightMarket: {
-      src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Kaohsiung_Liuhe_Night_Street_Market_1.jpg/960px-Kaohsiung_Liuhe_Night_Street_Market_1.jpg",
-      alt: "高雄六合夜市街景",
-      author: "Zairon",
-      source: "https://commons.wikimedia.org/wiki/File:Kaohsiung_Liuhe_Night_Street_Market_1.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
-    },
     cijinOldStreet: {
       src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%E6%97%97%E6%B4%A5%E5%8D%80%E6%97%97%E6%B4%A5%E8%80%81%E8%A1%97.jpg/960px-%E6%97%97%E6%B4%A5%E5%8D%80%E6%97%97%E6%B4%A5%E8%80%81%E8%A1%97.jpg",
       alt: "旗津輪渡站前的旗津老街",
@@ -197,8 +181,6 @@
       attractions: [
         { name: "駁二藝術特區", description: "由港區倉庫群活化而成，可漫步欣賞展覽與公共藝術。", photo: "pier2" },
         { name: "高雄流行音樂中心", description: "港灣旁的流行音樂場館，夜間建築燈光與水岸景色相映。", photo: "musicCenter" },
-        { name: "美麗島站「光之穹頂」", description: "位於捷運美麗島站的公共藝術玻璃穹頂。", photo: "domeOfLight" },
-        { name: "六合夜市", description: "高雄市區夜市，可逛街並依當日營業攤位用餐。", photo: "liuheNightMarket" }
       ],
       stops: [
         { name: "台南車站", coordinates: [22.9982753, 120.2135435] },
@@ -207,8 +189,7 @@
         { name: "喜迎旅店", coordinates: [22.6302, 120.298] },
         { name: "駁二藝術特區", coordinates: [22.619526, 120.2816179] },
         { name: "高雄流行音樂中心", coordinates: [22.6183599, 120.2921417] },
-        { name: "美麗島站「光之穹頂」", coordinates: [22.63252, 120.30203] },
-        { name: "六合夜市", coordinates: [22.632315, 120.2998114] }
+        { name: "喜迎旅店", coordinates: [22.6302, 120.298] }
       ]
     },
     "day-04": {
