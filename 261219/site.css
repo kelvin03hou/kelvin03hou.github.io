@@ -106,9 +106,9 @@ button, select { cursor: pointer; }
 .itinerary-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 9px; vertical-align: middle; }
 .itinerary-tag { padding: 2px 7px; border: 1px solid #d6e2d9; border-radius: 999px; color: #42604c; background: #f1f6f1; font-size: .68rem; font-weight: 700; line-height: 1.5; }
 .itinerary-guide-button { margin-top: 8px; padding: 0; border: 0; color: var(--green); background: transparent; font-size: .86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.itinerary-map-link { display: inline-block; margin: 8px 0 0 12px; color: #53615c; font-size: .84rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.itinerary-map-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
-.itinerary-map-list .itinerary-map-link { margin: 0; }
+.itinerary-map-link { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; margin: 9px 0 0; padding: 5px 11px; border: 1px solid #d1ddd3; border-radius: 5px; color: var(--green-dark); background: #f7faf7; font-size: .78rem; font-weight: 700; line-height: 1; text-decoration: none; transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
+.itinerary-map-link:hover { border-color: var(--green); color: white; background: var(--green); }
+.itinerary-map-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .bill-form-card { display: grid; gap: 24px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); background: white; }
 .bill-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .bill-field { display: grid; gap: 7px; color: var(--green-dark); font-size: .9rem; font-weight: 700; }

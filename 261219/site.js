@@ -21,39 +21,32 @@
   const guideSections = guideDialog?.querySelectorAll("[data-guide-id]") || [];
   const guideTitle = guideDialog?.querySelector("#guide-title");
   const defaultGuideTitle = guideTitle?.textContent || "";
-  const makeMapLink = (place, label) => {
+  const makeMapLink = (place) => {
     const link = document.createElement("a");
     link.className = "itinerary-map-link";
     link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = label;
+    link.textContent = "Maps";
+    link.setAttribute("aria-label", `在 Google Maps 開啟${place}`);
     return link;
   };
   guideSections.forEach((section) => {
     if (section.dataset.mapPlace) {
-      section.append(makeMapLink(section.dataset.mapPlace, "在 Google Maps 查看位置 ↗"));
+      section.append(makeMapLink(section.dataset.mapPlace));
     }
   });
   document.querySelectorAll(".itinerary-guide-button").forEach((button) => {
     const section = [...guideSections].find((item) => item.dataset.guideId === button.dataset.guideId);
     if (section?.dataset.mapPlace) {
-      button.insertAdjacentElement(
-        "afterend",
-        makeMapLink(section.dataset.mapPlace, `Google Maps · ${section.dataset.guideTitle} ↗`)
-      );
+      button.insertAdjacentElement("afterend", makeMapLink(section.dataset.mapPlace));
     }
   });
   document.querySelectorAll(".timeline [data-map-places]").forEach((stop) => {
     const places = stop.dataset.mapPlaces.split("|").map((place) => place.trim()).filter(Boolean);
     const paragraph = stop.querySelector("p");
     if (!places.length || !paragraph) return;
-    const links = document.createElement("span");
-    links.className = "itinerary-map-list";
-    places.forEach((place) => {
-      links.append(makeMapLink(place, `Google Maps · ${place} ↗`));
-    });
-    paragraph.append(document.createElement("br"), links);
+    paragraph.append(document.createElement("br"), makeMapLink(places[places.length - 1]));
   });
   document.querySelectorAll(".timeline [data-tags]").forEach((stop) => {
     const title = stop.querySelector("p strong");
