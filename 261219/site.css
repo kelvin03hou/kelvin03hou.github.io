@@ -103,19 +103,40 @@ button, select { cursor: pointer; }
 .timeline time { color: #6b7b70; font-size: .82rem; font-weight: 700; }
 .timeline p { margin: 0; color: var(--muted); font-size: .87rem; }
 .timeline p strong { color: var(--ink); }
-.budget-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-bottom: 0 !important; }
-.summary-card, .people-count { min-height: 105px; padding: 17px; border: 1px solid var(--line); background: white; }
-.summary-card span, .people-count { color: var(--muted); font-size: .8rem; }
-.summary-card strong { display: block; margin-top: 9px; color: var(--green); font-size: 1.4rem; }
-.people-count { display: flex; flex-direction: column; gap: 7px; }
-.people-count input { width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font-size: 1rem; }
-.budget-table-wrap { overflow-x: auto; }
-.budget-table { width: 100%; border-collapse: collapse; background: white; }
-.budget-table th, .budget-table td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
-.budget-table thead, .budget-table tfoot { color: white; background: var(--green); }
-.budget-table tbody th { min-width: 150px; font-size: .92rem; }
-.budget-table input { width: 100%; min-width: 100px; padding: 8px; border: 1px solid var(--line); border-radius: 3px; }
-.budget-table tfoot th, .budget-table tfoot td { font-weight: 700; }
+.itinerary-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 9px; vertical-align: middle; }
+.itinerary-tag { padding: 2px 7px; border: 1px solid #d6e2d9; border-radius: 999px; color: #42604c; background: #f1f6f1; font-size: .68rem; font-weight: 700; line-height: 1.5; }
+.itinerary-guide-button { margin-top: 8px; padding: 0; border: 0; color: var(--green); background: transparent; font-size: .86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.itinerary-map-link { display: inline-block; margin: 8px 0 0 12px; color: #53615c; font-size: .84rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.itinerary-map-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+.itinerary-map-list .itinerary-map-link { margin: 0; }
+.bill-form-card { display: grid; gap: 24px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); background: white; }
+.bill-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bill-field { display: grid; gap: 7px; color: var(--green-dark); font-size: .9rem; font-weight: 700; }
+.bill-field input, .bill-field select { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid #cbd4cb; border-radius: 4px; color: var(--ink); background: white; font-weight: 400; }
+.bill-field input[type="file"] { min-height: 0; padding: 9px; }
+.bill-fieldset { margin: 0; padding: 17px 19px; border: 1px solid var(--line); }
+.bill-fieldset legend { padding: 0 7px; color: var(--green); font-size: .92rem; font-weight: 700; }
+.bill-people, .bill-split-options { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.bill-people label, .bill-split-options label { display: inline-flex; align-items: center; gap: 8px; color: #47544e; cursor: pointer; }
+.bill-people input, .bill-split-options input { width: 17px; height: 17px; accent-color: var(--green); }
+.custom-shares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.custom-shares[hidden] { display: none; }
+.custom-share-field { display: grid; gap: 6px; color: var(--muted); font-size: .83rem; }
+.custom-share-field input { min-height: 42px; padding: 8px 10px; border: 1px solid #cbd4cb; border-radius: 4px; color: var(--ink); }
+.split-feedback { min-height: 1.7em; margin: 14px 0 0; color: var(--muted); font-size: .84rem; }
+.receipt-field .small-print { font-weight: 400; }
+.bill-form-actions, .bill-list-actions, .bill-record-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bill-status { margin: 0; color: var(--green); font-size: .86rem; }
+.bill-count { display: inline-grid; min-width: 32px; height: 32px; place-items: center; border-radius: 50%; color: var(--green); background: var(--sage); font-size: .9rem; vertical-align: middle; }
+.bill-empty { color: var(--muted); }
+.bill-records { display: grid; gap: 14px; }
+.bill-record-card { padding: 22px 24px; border: 1px solid var(--line); background: white; }
+.bill-record-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.bill-record-header h3 { margin: 0; color: var(--green-dark); font-size: 1.2rem; }
+.bill-record-total { color: var(--green); font-size: 1.2rem; white-space: nowrap; }
+.bill-record-meta, .bill-record-payer { margin: 7px 0; color: var(--muted); font-size: .88rem; }
+.bill-share-list { display: flex; flex-wrap: wrap; gap: 5px 22px; margin: 14px 0 18px; padding: 0; list-style: none; color: #47544e; font-size: .88rem; }
+.bill-photo-tag { color: var(--muted); font-size: .8rem; }
 .checklist-section .section-heading { align-items: center; }
 .progress-label { color: var(--green); font-size: .9rem; font-weight: 700; }
 .baggage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -142,7 +163,6 @@ button, select { cursor: pointer; }
 @media (max-width: 900px) {
   .day-grid { grid-template-columns: repeat(2, 1fr); }
   .day-card:last-child { grid-column: span 2; min-height: 170px; }
-  .budget-summary { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 650px) {
   .site-header { position: relative; min-height: 66px; padding-inline: 18px; }
@@ -167,10 +187,8 @@ button, select { cursor: pointer; }
   .itinerary-date { display: grid; grid-template-columns: auto auto; column-gap: 12px; }
   .itinerary-date small { grid-column: 1 / -1; }
   .timeline > div { grid-template-columns: 88px 1fr; gap: 8px; padding-left: 17px; }
-  .budget-summary { gap: 8px; padding-inline: 20px !important; }
-  .summary-card, .people-count { min-height: 95px; padding: 12px; }
-  .summary-card strong { font-size: 1.15rem; }
-  .budget-table th, .budget-table td { padding: 9px; }
+  .bill-form-grid, .custom-shares { grid-template-columns: 1fr; }
+  .bill-record-card { padding: 18px; }
   .quick-link { grid-template-columns: 36px 1fr; }
   .quick-link span:last-child { grid-column: 2; }
 }

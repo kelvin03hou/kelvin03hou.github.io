@@ -19,38 +19,76 @@
   </header>
   <main class="page-main">
     <section class="page-hero">
-      <p class="eyebrow">YOUR TRIP, YOUR BUDGET</p><h1>Budget Planner</h1>
-      <p>自行填寫預算與實際支出，金額以新台幣 TWD 計。原行程資料沒有提供價格，因此不預填或猜測費用。</p>
-    </section>
-    <section class="section budget-summary">
-      <div class="summary-card"><span>預算合計</span><strong id="budget-total">NT$ 0</strong></div>
-      <div class="summary-card"><span>實際支出</span><strong id="spent-total">NT$ 0</strong></div>
-      <label class="people-count">同行人數
-        <input id="traveler-count" type="number" min="1" step="1" value="4" inputmode="numeric">
-      </label>
-      <div class="summary-card per-person"><span>每人實際支出</span><strong id="per-person-total">NT$ 0</strong></div>
+      <p class="eyebrow">SHARED TRIP BILLS</p><h1>Budget Planner</h1>
+      <p>記錄帳單、付款人及每位參與者的分攤金額，並可匯出帳單清單與相片明細。</p>
     </section>
     <section class="section">
-      <div class="section-heading"><div><p class="eyebrow">PLAN & TRACK</p><h2>旅程支出</h2></div>
-        <button class="button button-small button-muted" id="reset-budget" type="button">清除本機資料</button>
+      <div class="section-heading"><div><p class="eyebrow">NEW BILL</p><h2>新增帳單</h2></div></div>
+      <form class="bill-form-card" id="bill-form">
+        <div class="bill-form-grid">
+          <label class="bill-field">帳單名稱
+            <input id="bill-name" name="name" type="text" maxlength="100" placeholder="例如：晚餐" required>
+          </label>
+          <label class="bill-field">類別
+            <select id="bill-category" name="category" required>
+              <option value="餐飲">餐飲</option>
+              <option value="交通">交通</option>
+              <option value="住宿">住宿</option>
+              <option value="門票／活動">門票／活動</option>
+              <option value="購物">購物</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label class="bill-field">帳單總額（TWD）
+            <input id="bill-total" name="total" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0" required>
+          </label>
+          <label class="bill-field">付款人
+            <select id="bill-payer" name="payer" required>
+              <option>Kelvin</option><option>Oscar</option><option>Tommy</option><option>Cyrus</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="bill-fieldset">
+          <legend>參與帳單的人</legend>
+          <div class="bill-people">
+            <label><input type="checkbox" name="participant" value="Kelvin" checked> Kelvin</label>
+            <label><input type="checkbox" name="participant" value="Oscar" checked> Oscar</label>
+            <label><input type="checkbox" name="participant" value="Tommy" checked> Tommy</label>
+            <label><input type="checkbox" name="participant" value="Cyrus" checked> Cyrus</label>
+          </div>
+        </fieldset>
+        <fieldset class="bill-fieldset">
+          <legend>分攤方式</legend>
+          <div class="bill-split-options">
+            <label><input type="radio" name="split-mode" value="equal" checked> 平分</label>
+            <label><input type="radio" name="split-mode" value="custom"> 自訂各人金額</label>
+          </div>
+          <div id="custom-shares" class="custom-shares" hidden></div>
+          <p id="split-feedback" class="split-feedback" aria-live="polite">選擇參與者後，帳單會由他們平分。</p>
+        </fieldset>
+        <label class="bill-field receipt-field">帳單照片（選填）
+          <input id="bill-photo" type="file" accept="image/*">
+          <span class="small-print">照片只在目前頁面開啟期間保留；下載時會與帳單資料合成一張圖片，不會上傳。</span>
+        </label>
+        <div class="bill-form-actions">
+          <button class="button button-dark" type="submit">記錄帳單</button>
+          <p id="bill-status" class="bill-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="privacy-notice">帳單記錄只儲存在這個瀏覽器，不會上傳。清除瀏覽器資料或更換裝置後，記錄可能無法取回。</p>
+    </section>
+    <section class="section bill-list-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">BILL DETAILS</p><h2>帳單明細 <span id="bill-count" class="bill-count">0</span></h2></div>
+        <div class="bill-list-actions">
+          <button class="button button-small button-dark" id="export-bills" type="button" disabled>下載 CSV</button>
+          <button class="button button-small button-muted" id="clear-bills" type="button" disabled>清除所有帳單</button>
+        </div>
       </div>
-      <p class="privacy-notice">資料只儲存在這個瀏覽器，不會上傳。清除瀏覽器資料或更換裝置後，記錄可能無法取回。</p>
-      <div class="budget-table-wrap">
-        <table class="budget-table">
-          <thead><tr><th scope="col">項目</th><th scope="col">預算（TWD）</th><th scope="col">實際（TWD）</th></tr></thead>
-          <tbody id="budget-rows">
-            <tr><th scope="row">機票</th><td><input type="number" min="0" step="1" data-budget="flight" aria-label="機票預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="flight" aria-label="機票實際支出" placeholder="輸入金額"></td></tr>
-            <tr><th scope="row">住宿</th><td><input type="number" min="0" step="1" data-budget="stay" aria-label="住宿預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="stay" aria-label="住宿實際支出" placeholder="輸入金額"></td></tr>
-            <tr><th scope="row">市內交通</th><td><input type="number" min="0" step="1" data-budget="transit" aria-label="市內交通預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="transit" aria-label="市內交通實際支出" placeholder="輸入金額"></td></tr>
-            <tr><th scope="row">餐飲</th><td><input type="number" min="0" step="1" data-budget="food" aria-label="餐飲預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="food" aria-label="餐飲實際支出" placeholder="輸入金額"></td></tr>
-            <tr><th scope="row">門票與活動</th><td><input type="number" min="0" step="1" data-budget="activities" aria-label="門票與活動預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="activities" aria-label="門票與活動實際支出" placeholder="輸入金額"></td></tr>
-            <tr><th scope="row">購物及其他</th><td><input type="number" min="0" step="1" data-budget="other" aria-label="購物及其他預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="other" aria-label="購物及其他實際支出" placeholder="輸入金額"></td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">合計</th><td id="budget-table-total">NT$ 0</td><td id="spent-table-total">NT$ 0</td></tr></tfoot>
-        </table>
-      </div>
+      <p id="bill-empty" class="bill-empty">尚未記錄帳單。</p>
+      <div id="bill-records" class="bill-records"></div>
     </section>
   </main>
-  <footer class="site-footer"><span>2026 台南・高雄聖誕五日遊</span><span>預算資料只保存在本機瀏覽器</span></footer>
+  <footer class="site-footer"><span>2026 台南・高雄聖誕五日遊</span><span>帳單資料只保存在本機瀏覽器</span></footer>
 </body>
 </html>
