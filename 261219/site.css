@@ -85,6 +85,9 @@ button, select { cursor: pointer; }
 .details-list div { display: grid; grid-template-columns: 95px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid #edf0ec; }
 .details-list dt { color: var(--muted); font-size: .83rem; }
 .details-list dd { margin: 0; font-size: .88rem; }
+.convenience-store-list { margin: 0; padding-left: 18px; }
+.convenience-store-list li + li { margin-top: 7px; }
+.convenience-store-link { color: var(--green-dark); text-underline-offset: 2px; }
 .transit-list { border-top: 1px solid var(--line); }
 .transit-list article { display: grid; grid-template-columns: 58px 1fr; gap: 15px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .transit-list article > span { color: #839488; font-size: .85rem; }
