@@ -370,7 +370,7 @@
   document.querySelectorAll(".timeline [data-map-places]").forEach((stop) => {
     const places = stop.dataset.mapPlaces.split("|").map((place) => place.trim()).filter(Boolean);
     const paragraph = stop.querySelector("p");
-    if (!places.length || !paragraph) return;
+    if (!places.length || !paragraph || paragraph.querySelector(".itinerary-map-link")) return;
     paragraph.append(document.createElement("br"), makeMapLink(places[places.length - 1]));
   });
   document.querySelectorAll(".timeline [data-tags]").forEach((stop) => {
