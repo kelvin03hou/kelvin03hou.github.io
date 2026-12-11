@@ -9,6 +9,21 @@
     });
   }
 
+  const dayFilterButtons = document.querySelectorAll("[data-day-filter]");
+  const itineraryDays = document.querySelectorAll("[data-itinerary-day]");
+  if (dayFilterButtons.length && itineraryDays.length) {
+    const showDay = (dayId) => {
+      itineraryDays.forEach((day) => { day.hidden = day.dataset.itineraryDay !== dayId; });
+      dayFilterButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.dayFilter === dayId));
+      });
+    };
+    dayFilterButtons.forEach((button) => {
+      button.addEventListener("click", () => showDay(button.dataset.dayFilter));
+    });
+    showDay(dayFilterButtons[0].dataset.dayFilter);
+  }
+
   const mapPlace = document.querySelector("#map-place");
   const mapFrame = document.querySelector("#google-map");
   if (mapPlace && mapFrame) {
@@ -158,7 +173,7 @@
         { name: "高雄車站", coordinates: [22.6394421, 120.304021] },
         { name: "台南車站", coordinates: [22.9982753, 120.2135435] },
         { name: "台南大飯店", coordinates: [22.9970293, 120.2108357] },
-        { name: "阿蓮牛肉湯", coordinates: [22.9948553, 120.205401] },
+        { name: "阿蓮牛肉湯-台南公園店", coordinates: [22.9948553, 120.205401] },
         { name: "武聖夜市", coordinates: [23.0040409, 120.1905107] }
       ]
     },
