@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在自己的瀏覽器規劃與記錄南台灣五日遊預算。">
+  <title>Budget Planner｜2026 台南・高雄聖誕五日遊</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">南台灣・聖誕五日遊</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">選單</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="主要導覽">
+      <a href="index.html">Home</a><a href="travel.html">機酒交通</a>
+      <a class="active" aria-current="page" href="budget.html">Budget Planner</a><a href="checklist.html">Checklist</a>
+    </nav>
+  </header>
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">YOUR TRIP, YOUR BUDGET</p><h1>Budget Planner</h1>
+      <p>自行填寫預算與實際支出，金額以新台幣 TWD 計。原行程資料沒有提供價格，因此不預填或猜測費用。</p>
+    </section>
+    <section class="section budget-summary">
+      <div class="summary-card"><span>預算合計</span><strong id="budget-total">NT$ 0</strong></div>
+      <div class="summary-card"><span>實際支出</span><strong id="spent-total">NT$ 0</strong></div>
+      <label class="people-count">同行人數
+        <input id="traveler-count" type="number" min="1" step="1" value="4" inputmode="numeric">
+      </label>
+      <div class="summary-card per-person"><span>每人實際支出</span><strong id="per-person-total">NT$ 0</strong></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">PLAN & TRACK</p><h2>旅程支出</h2></div>
+        <button class="button button-small button-muted" id="reset-budget" type="button">清除本機資料</button>
+      </div>
+      <p class="privacy-notice">資料只儲存在這個瀏覽器，不會上傳。清除瀏覽器資料或更換裝置後，記錄可能無法取回。</p>
+      <div class="budget-table-wrap">
+        <table class="budget-table">
+          <thead><tr><th scope="col">項目</th><th scope="col">預算（TWD）</th><th scope="col">實際（TWD）</th></tr></thead>
+          <tbody id="budget-rows">
+            <tr><th scope="row">機票</th><td><input type="number" min="0" step="1" data-budget="flight" aria-label="機票預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="flight" aria-label="機票實際支出" placeholder="輸入金額"></td></tr>
+            <tr><th scope="row">住宿</th><td><input type="number" min="0" step="1" data-budget="stay" aria-label="住宿預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="stay" aria-label="住宿實際支出" placeholder="輸入金額"></td></tr>
+            <tr><th scope="row">市內交通</th><td><input type="number" min="0" step="1" data-budget="transit" aria-label="市內交通預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="transit" aria-label="市內交通實際支出" placeholder="輸入金額"></td></tr>
+            <tr><th scope="row">餐飲</th><td><input type="number" min="0" step="1" data-budget="food" aria-label="餐飲預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="food" aria-label="餐飲實際支出" placeholder="輸入金額"></td></tr>
+            <tr><th scope="row">門票與活動</th><td><input type="number" min="0" step="1" data-budget="activities" aria-label="門票與活動預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="activities" aria-label="門票與活動實際支出" placeholder="輸入金額"></td></tr>
+            <tr><th scope="row">購物及其他</th><td><input type="number" min="0" step="1" data-budget="other" aria-label="購物及其他預算" placeholder="輸入金額"></td><td><input type="number" min="0" step="1" data-spent="other" aria-label="購物及其他實際支出" placeholder="輸入金額"></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">合計</th><td id="budget-table-total">NT$ 0</td><td id="spent-table-total">NT$ 0</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>2026 台南・高雄聖誕五日遊</span><span>預算資料只保存在本機瀏覽器</span></footer>
+</body>
+</html>

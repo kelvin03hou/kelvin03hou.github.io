@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026 年 12 月台南、高雄五日旅程、景點地圖及實用攻略。">
+  <title>旅程首頁｜2026 台南・高雄聖誕五日遊</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">南台灣・聖誕五日遊</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">選單</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="主要導覽">
+      <a class="active" aria-current="page" href="index.html">Home</a>
+      <a href="travel.html">機酒交通</a>
+      <a href="budget.html">Budget Planner</a>
+      <a href="checklist.html">Checklist</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TAIWAN · 5 DAYS · 2026.12.19—12.23</p>
+      <h1>台南・高雄<br>聖誕五日遊</h1>
+      <p class="hero-copy">古都散步、港灣夕陽、夜市小吃，五天慢遊南台灣。</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#itinerary">查看五日行程</a>
+        <button class="button button-outline" type="button" data-open-guide>打開旅遊攻略</button>
+      </div>
+      <div class="trip-facts" aria-label="旅程摘要">
+        <span><strong>12.19</strong> 抵達高雄・住台南</span>
+        <span><strong>12.21</strong> 移動至高雄</span>
+        <span><strong>12.23</strong> 高雄返港</span>
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE ITINERARY</p>
+          <h2>五日行程一覽</h2>
+        </div>
+        <a class="text-link" href="itinerary.html">開啟完整行程 →</a>
+      </div>
+      <div class="day-grid">
+        <article class="day-card">
+          <span class="day-number">DAY 01 · 12/19</span>
+          <h3>抵達高雄，夜遊台南</h3>
+          <p>香港飛抵高雄，轉乘台鐵到台南；晚餐後逛武聖夜市。</p>
+          <span class="tag">住宿：台南</span>
+        </article>
+        <article class="day-card">
+          <span class="day-number">DAY 02 · 12/20</span>
+          <h3>台南文化與美食</h3>
+          <p>台灣文學館、林百貨、奇美博物館，晚上到南紡用餐。</p>
+          <span class="tag">住宿：台南</span>
+        </article>
+        <article class="day-card">
+          <span class="day-number">DAY 03 · 12/21</span>
+          <h3>台南移動至高雄</h3>
+          <p>搭台鐵南下，漫步駁二、流行音樂中心與六合夜市。</p>
+          <span class="tag">住宿：高雄</span>
+        </article>
+        <article class="day-card">
+          <span class="day-number">DAY 04 · 12/22</span>
+          <h3>旗津海港一日</h3>
+          <p>搭渡輪遊旗津老街、燈塔與天后宮，晚上駁二小酌。</p>
+          <span class="tag">住宿：高雄</span>
+        </article>
+        <article class="day-card">
+          <span class="day-number">DAY 05 · 12/23</span>
+          <h3>購物後返程</h3>
+          <p>草衙購物、前往高雄機場，搭機返回香港。</p>
+          <span class="tag">高雄 → 香港</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section map-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR WAY</p>
+          <h2>景點地圖</h2>
+        </div>
+        <label class="map-picker">選擇地點
+          <select id="map-place">
+            <option value="台南大飯店">台南大飯店</option>
+            <option value="國立臺灣文學館">國立臺灣文學館</option>
+            <option value="奇美博物館">奇美博物館</option>
+            <option value="高雄喜迎旅店">高雄喜迎旅店</option>
+            <option value="駁二藝術特區">駁二藝術特區</option>
+            <option value="旗津老街 高雄燈塔">旗津老街・高雄燈塔</option>
+            <option value="SKM Park Outlets 高雄草衙">SKM Park Outlets 高雄草衙</option>
+          </select>
+        </label>
+      </div>
+      <div class="map-frame">
+        <iframe id="google-map" title="Google Maps 景點地圖" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%A4%A7%E9%A3%AF%E5%BA%97&output=embed"></iframe>
+      </div>
+      <p class="map-note">地圖由 Google Maps 提供；選擇景點會向 Google 載入對應地圖。</p>
+    </section>
+
+    <section class="section guide-callout">
+      <div>
+        <p class="eyebrow">LOCAL NOTES</p>
+        <h2>把好吃好玩的先收藏</h2>
+        <p>夜市必吃、旗津路線和出發提醒，快速查看旅程攻略。</p>
+      </div>
+      <button class="button button-dark" type="button" data-open-guide>查閱旅遊攻略 ↗</button>
+    </section>
+
+    <section class="section quick-links">
+      <a class="quick-link" href="travel.html"><span>01</span><strong>機票、住宿與交通</strong><span>查看資訊 →</span></a>
+      <a class="quick-link" href="budget.html"><span>02</span><strong>旅程預算規劃</strong><span>開始記帳 →</span></a>
+      <a class="quick-link" href="checklist.html"><span>03</span><strong>出發前 Checklist</strong><span>逐項確認 →</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>2026 台南・高雄聖誕五日遊</span>
+    <span>公開旅程資訊｜不含訂票憑證或旅客個人資料</span>
+  </footer>
+
+  <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-top">
+      <div><p class="eyebrow">TRAVEL NOTES</p><h2 id="guide-title">旅遊攻略</h2></div>
+      <button class="dialog-close" type="button" aria-label="關閉攻略" data-close-guide>×</button>
+    </div>
+    <div class="guide-content">
+      <article>
+        <span class="day-number">DAY 01 · 武聖夜市</span>
+        <h3>夜市可以找什麼？</h3>
+        <p>行程筆記推薦招牌山豬肉、骰子牛／松阪豬、于一鳳梨冰。武聖夜市僅週三、週六營業，出發前請再確認當日營業情況。</p>
+      </article>
+      <article>
+        <span class="day-number">DAY 04 · 旗津</span>
+        <h3>海港散步路線</h3>
+        <p>由哈瑪星一帶前往鼓山輪渡站，搭渡輪到旗津；預留約五小時，走訪旗津老街、旗津天后宮與高雄燈塔，按體力安排回程。</p>
+      </article>
+      <article>
+        <span class="day-number">BEFORE YOU GO</span>
+        <h3>出發前再確認</h3>
+        <p>出發日預留足夠時間辦理登機；博物館、餐廳、夜市、交通班次及入境規定可能調整，請以官方最新公告為準。</p>
+        <a class="text-link" href="https://5000.taiwan.net.tw/" target="_blank" rel="noopener noreferrer">重遊台灣活動官方網站 ↗</a>
+      </article>
+      <article>
+        <span class="day-number">DAY 02 · 台南甜點</span>
+        <h3>武聖路舒芙蕾</h3>
+        <p>行程筆記列有武聖路舒芙蕾，並推薦焦糖口味。店舖營業資訊請出發前查詢。</p>
+      </article>
+    </div>
+  </dialog>
+</body>
+</html>

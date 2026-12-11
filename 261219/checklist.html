@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="台南、高雄五日遊行李、證件及出發前檢查清單。">
+  <title>Checklist｜2026 台南・高雄聖誕五日遊</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">南台灣・聖誕五日遊</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">選單</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="主要導覽">
+      <a href="index.html">Home</a><a href="travel.html">機酒交通</a>
+      <a href="budget.html">Budget Planner</a><a class="active" aria-current="page" href="checklist.html">Checklist</a>
+    </nav>
+  </header>
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">READY WHEN YOU ARE</p><h1>出發前 Checklist</h1>
+      <p>點選項目標記完成。勾選狀態只會儲存在目前瀏覽器；航空行李規定可能更新，請出發前核對航空公司公告。</p>
+    </section>
+    <section class="section checklist-section">
+      <div class="section-heading"><div><p class="eyebrow">PACK SMART</p><h2>行李規定速查</h2></div></div>
+      <div class="baggage-grid">
+        <article class="info-card"><span class="day-number">手提行李</span><h3>合計 7 kg 以內</h3><p>隨身物品 40 × 25 × 20 cm；登機行李 56 × 36 × 23 cm。請確認機票所含額度及最新規定。</p></article>
+        <article class="info-card"><span class="day-number">寄艙行李</span><h3>單件最多 32 kg</h3><p>行李三邊總和參考上限 158 cm；實際可用額度視已購票種及加購內容而定。</p></article>
+      </div>
+      <p class="privacy-notice">行動電源不可放入寄艙行李，須隨身攜帶；容量及航空規範請以承運航空公司最新公告為準。</p>
+    </section>
+    <section class="section checklist-section">
+      <div class="section-heading"><div><p class="eyebrow">TICK IT OFF</p><h2>逐項確認</h2></div>
+        <span class="progress-label" id="checklist-progress">0 / 0 已完成</span>
+      </div>
+      <div class="checklist-groups" id="checklist-items">
+        <fieldset class="check-group"><legend>證件與財物</legend>
+          <label class="check-item"><input type="checkbox" data-check="passport"><span>護照（確認有效期及入境要求）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="entry-permit"><span>入境所需文件（按個人情況核對官方規定）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="cards"><span>信用卡及海外刷卡設定</span></label>
+          <label class="check-item"><input type="checkbox" data-check="cash"><span>適量新台幣現金</span></label>
+          <label class="check-item"><input type="checkbox" data-check="identity"><span>澳門／香港身份證</span></label>
+        </fieldset>
+        <fieldset class="check-group"><legend>電源與數碼</legend>
+          <label class="check-item"><input type="checkbox" data-check="power-bank"><span>行動電源（隨身攜帶，不寄艙）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="adapter"><span>台灣兩腳扁頭轉插（台灣電壓 110V / 60Hz）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="cable"><span>手機及其他裝置充電線</span></label>
+          <label class="check-item"><input type="checkbox" data-check="sim"><span>SIM／eSIM 或漫遊設定</span></label>
+        </fieldset>
+        <fieldset class="check-group"><legend>個人用品</legend>
+          <label class="check-item"><input type="checkbox" data-check="toiletries"><span>牙刷、牙膏、梳子、刮鬍刀及個人清潔用品</span></label>
+          <label class="check-item"><input type="checkbox" data-check="slippers"><span>個人拖鞋／浴室用品</span></label>
+          <label class="check-item"><input type="checkbox" data-check="medicine"><span>個人常備藥物</span></label>
+          <label class="check-item"><input type="checkbox" data-check="clothes"><span>換洗衣物及薄外套（留意早晚溫差）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="umbrella"><span>摺疊傘或輕便雨具</span></label>
+          <label class="check-item"><input type="checkbox" data-check="bag"><span>隨身袋</span></label>
+        </fieldset>
+        <fieldset class="check-group"><legend>出發前確認</legend>
+          <label class="check-item"><input type="checkbox" data-check="flight"><span>再次確認航班時間、行李額度及預訂資料（請私下保存）</span></label>
+          <label class="check-item"><input type="checkbox" data-check="hotel"><span>確認飯店預訂、入住時間及聯絡方式</span></label>
+          <label class="check-item"><input type="checkbox" data-check="schedule"><span>確認景點開放時間、門票及餐廳預約</span></label>
+          <label class="check-item"><input type="checkbox" data-check="transport"><span>確認台鐵、捷運及渡輪班次</span></label>
+          <label class="check-item"><input type="checkbox" data-check="wallet"><span>悠遊卡／一卡通及支付方式</span></label>
+        </fieldset>
+      </div>
+      <button class="button button-small button-muted" id="reset-checklist" type="button">清除所有勾選</button>
+    </section>
+  </main>
+  <footer class="site-footer"><span>2026 台南・高雄聖誕五日遊</span><span>勾選狀態只保存在本機瀏覽器</span></footer>
+</body>
+</html>
