@@ -17,6 +17,89 @@
     });
   }
 
+  const dayOneMapElement = document.querySelector("#day1-osm-map");
+  if (dayOneMapElement) {
+    const mapStatus = document.querySelector("#day1-map-status");
+    const leaflet = window.L;
+    if (!leaflet) {
+      if (mapStatus) mapStatus.textContent = "地圖元件無法載入，請參照下方行程表查看停靠點。";
+    } else {
+      const stops = [
+        { coordinates: [22.2017231, 113.5781264] },
+        { coordinates: [22.3125986, 113.9172999] },
+        { coordinates: [22.5750233, 120.3518671] },
+        { coordinates: [22.6394421, 120.304021] },
+        { coordinates: [22.9982753, 120.2135435] },
+        { coordinates: [22.9970293, 120.2108357] },
+        { coordinates: [22.9948553, 120.205401] },
+        { coordinates: [23.0040409, 120.1905107] }
+      ];
+      const map = leaflet.map(dayOneMapElement, { scrollWheelZoom: false });
+      const tiles = leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+      });
+      tiles.on("load", () => {
+        if (mapStatus) mapStatus.hidden = true;
+      });
+      tiles.addTo(map);
+
+      const legs = [
+        { from: 0, to: 1, color: "#547a57", dashArray: "7 6" },
+        { from: 1, to: 2, color: "#8062a8", dashArray: "10 8" },
+        { from: 2, to: 3, color: "#178b8f", dashArray: "2 6" },
+        { from: 3, to: 4, color: "#d07836" },
+        { from: 4, to: 5, color: "#718078", dashArray: "2 6" },
+        { from: 5, to: 6, color: "#718078", dashArray: "2 6" },
+        { from: 6, to: 7, color: "#718078", dashArray: "2 6" }
+      ];
+      legs.forEach((leg) => {
+        leaflet.polyline([stops[leg.from].coordinates, stops[leg.to].coordinates], {
+          color: leg.color,
+          dashArray: leg.dashArray,
+          opacity: 0.85,
+          weight: 3
+        }).addTo(map);
+      });
+
+      stops.forEach((stop, index) => {
+        const marker = leaflet.marker(stop.coordinates, {
+          icon: leaflet.divIcon({
+            className: "day1-map-marker",
+            html: `<span>${index + 1}</span>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+          })
+        });
+        const [latitude, longitude] = stop.coordinates;
+        marker.bindPopup(
+          `<a href="https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}" target="_blank" rel="noopener noreferrer">在 OpenStreetMap 開啟</a>`
+        );
+        marker.addTo(map);
+      });
+
+      const allStopsBounds = leaflet.latLngBounds(stops.map((stop) => stop.coordinates));
+      const kaohsiungStopsBounds = leaflet.latLngBounds(stops.slice(2, 4).map((stop) => stop.coordinates));
+      const tainanStopsBounds = leaflet.latLngBounds(stops.slice(4).map((stop) => stop.coordinates));
+      const mapViewButtons = document.querySelectorAll("[data-day1-map-view]");
+      map.fitBounds(allStopsBounds, { maxZoom: 6, padding: [28, 28] });
+      mapViewButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const isKaohsiungView = button.dataset.day1MapView === "kaohsiung";
+          const isTainanView = button.dataset.day1MapView === "tainan";
+          const bounds = isTainanView ? tainanStopsBounds : isKaohsiungView ? kaohsiungStopsBounds : allStopsBounds;
+          map.fitBounds(bounds, {
+            maxZoom: isTainanView ? 14 : isKaohsiungView ? 13 : 6,
+            padding: [28, 28]
+          });
+          mapViewButtons.forEach((viewButton) => {
+            viewButton.setAttribute("aria-pressed", String(viewButton === button));
+          });
+        });
+      });
+    }
+  }
+
   const guideDialog = document.querySelector("#guide-dialog");
   const guideSections = guideDialog?.querySelectorAll("[data-guide-id]") || [];
   const guideTitle = guideDialog?.querySelector("#guide-title");
