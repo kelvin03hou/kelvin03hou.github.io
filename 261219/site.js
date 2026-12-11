@@ -207,7 +207,7 @@
         { name: "旗津海珍珠", description: "海岸地標；配圖為從旗後山遠眺的旗津夜景，並非海珍珠特寫。", photo: "cijinView" }
       ],
       stops: [
-        { name: "興隆居", coordinates: [22.6304199, 120.2936212] },
+        { name: "喜迎旅店", coordinates: [22.6302, 120.298] },
         { name: "美麗島站", coordinates: [22.63252, 120.30203] },
         { name: "哈瑪星站", coordinates: [22.6195, 120.274] },
         { name: "鼓山輪渡站", coordinates: [22.6198948, 120.2700121] },
