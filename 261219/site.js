@@ -195,7 +195,7 @@
     "day-04": {
       title: "Day 4 地圖",
       attractions: [
-        { name: "旗津老街", description: "鄰近旗津輪渡站，可安排海鮮小吃與伴手禮。", photo: "cijinOldStreet" },
+        { name: "旗津海產店・旗津老街", description: "鄰近旗津輪渡站，中午於旗津海產店用餐，並可於老街選購伴手禮。", photo: "cijinOldStreet" },
         { name: "高雄燈塔（旗後燈塔）", description: "旗後山上的白色燈塔，可眺望港口與旗津海岸。", photo: "kaohsiungLighthouse" },
         { name: "旗津星空隧道", description: "由舊軍事隧道整修而成，步行可穿越旗後山至海岸一側。", photo: "cijinTunnel" },
         { name: "旗津海水浴場", description: "預留海邊散步時間；配圖為鄰近的旗津海洋公園海岸景觀。", photo: "cijinCoast" },
@@ -208,7 +208,7 @@
         { name: "哈瑪星站", coordinates: [22.6195, 120.274] },
         { name: "鼓山輪渡站", coordinates: [22.6198948, 120.2700121] },
         { name: "旗津輪渡站", coordinates: [22.6139102, 120.2697572] },
-        { name: "旗津老街", coordinates: [22.6132587, 120.2685789] },
+        { name: "旗津海產店（旗津老街）", coordinates: [22.6132587, 120.2685789] },
         { name: "高雄燈塔（旗後燈塔）", coordinates: [22.6142256, 120.2671891] },
         { name: "旗津星空隧道", coordinates: [22.6128856, 120.2641397] },
         { name: "旗津海水浴場", coordinates: [22.6071214, 120.2690771] },
@@ -216,7 +216,8 @@
         { name: "旗津海珍珠", coordinates: [22.5996252, 120.2758609] },
         { name: "旗津輪渡站", coordinates: [22.6139102, 120.2697572] },
         { name: "鼓山輪渡站", coordinates: [22.6198948, 120.2700121] },
-        { name: "駁二大義倉庫", coordinates: [22.619526, 120.2816179] },
+        { name: "哈瑪星站", coordinates: [22.6195, 120.274] },
+        { name: "六合夜市（莊記海產粥）", coordinates: [22.6317, 120.2994] },
         { name: "喜迎旅店", coordinates: [22.6302, 120.298] }
       ]
     },
