@@ -196,6 +196,7 @@ button, select { cursor: pointer; }
 .guide-menu-download:focus-visible, .guide-menu-pan:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .guide-menu-pan { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--line); border-radius: 10px; background: white; -webkit-overflow-scrolling: touch; }
 .guide-menu-image { display: block; width: 900px; max-width: none; height: auto; }
+.guide-stall-photo { width: 100%; max-width: 560px; }
 .guide-menu-figure figcaption { margin-top: 6px; color: var(--muted); font-size: .82rem; }
 .guide-content .text-link { display: inline-block; margin-top: 10px; }
 .small-print { margin: 0; }
