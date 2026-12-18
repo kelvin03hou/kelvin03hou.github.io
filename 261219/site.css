@@ -20,6 +20,7 @@ a { color: inherit; }
 button, input, select { font: inherit; }
 button, select { cursor: pointer; }
 .site-header { min-height: 76px; padding: 0 clamp(20px, 6vw, 88px); display: flex; align-items: center; justify-content: space-between; gap: 30px; background: var(--cream); }
+.connection-status { margin: 0; padding: 7px clamp(20px, 6vw, 88px); color: var(--green-dark); background: var(--sage); font-size: .78rem; }
 .brand { color: var(--green); font-weight: 800; text-decoration: none; letter-spacing: .03em; white-space: nowrap; }
 .primary-nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
 .primary-nav a { color: #53615c; font-size: .92rem; font-weight: 600; text-decoration: none; padding: 24px 0 20px; border-bottom: 3px solid transparent; }

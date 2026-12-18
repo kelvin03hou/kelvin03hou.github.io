@@ -1,4 +1,49 @@
 (() => {
+  const connectionStatus = document.createElement("p");
+  connectionStatus.className = "connection-status";
+  connectionStatus.setAttribute("role", "status");
+  connectionStatus.setAttribute("aria-live", "polite");
+  document.querySelector(".site-header")?.insertAdjacentElement("afterend", connectionStatus);
+
+  let offlineReady = false;
+  const updateConnectionStatus = () => {
+    connectionStatus.textContent = navigator.onLine
+      ? offlineReady
+        ? "目前已連線｜離線資料每小時檢查更新。地圖及外部連結仍需網絡。"
+        : "目前已連線｜正在準備離線瀏覽。地圖及外部連結仍需網絡。"
+      : "目前離線｜已儲存的頁面及旅程資料仍可瀏覽；地圖及外部連結需網絡。";
+  };
+  updateConnectionStatus();
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then((registration) => {
+        offlineReady = true;
+        updateConnectionStatus();
+
+        const checkForUpdates = () => {
+          if (!navigator.onLine) return;
+          registration.update().catch((error) => {
+            console.warn("無法檢查網站更新。", error);
+          });
+        };
+        window.addEventListener("online", checkForUpdates);
+        window.setInterval(checkForUpdates, 60 * 60 * 1000);
+      })
+      .catch((error) => {
+        console.error("無法啟用離線瀏覽。", error);
+        connectionStatus.textContent = navigator.onLine
+          ? "目前已連線｜離線瀏覽未能啟用，請重新載入頁面。"
+          : "目前離線｜離線瀏覽尚未啟用，請連線後重新載入頁面。";
+      });
+  } else {
+    connectionStatus.textContent = navigator.onLine
+      ? "目前已連線｜此瀏覽器不支援離線瀏覽。"
+      : "目前離線｜此瀏覽器不支援離線瀏覽。";
+  }
+
   const navToggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".primary-nav");
   if (navToggle && nav) {
