@@ -1587,6 +1587,51 @@ tbody tr.total-row td {
   cursor: grabbing;
 }
 
+.osm-zoom-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(29, 53, 87, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(29, 53, 87, 0.18);
+}
+
+.osm-zoom-controls button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--indigo);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.osm-zoom-controls button + button {
+  border-top: 1px solid rgba(29, 53, 87, 0.15);
+}
+
+.osm-zoom-controls button:hover,
+.osm-zoom-controls button:focus-visible {
+  background: #ffffff;
+  color: var(--vermilion);
+}
+
+.osm-zoom-controls button:disabled {
+  color: #aab0ba;
+  cursor: not-allowed;
+  background: rgba(245, 245, 245, 0.96);
+}
+
+.osm-viewport.is-gmap .osm-zoom-controls {
+  display: none;
+}
+
 .osm-tiles-layer,
 .osm-route-svg,
 .osm-markers-layer,

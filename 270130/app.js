@@ -833,6 +833,11 @@
     document.querySelectorAll('.map-provider-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-map-provider') === (state.mapProvider || 'route'));
     });
+
+    const zoomIn = document.getElementById('osm-zoom-in');
+    const zoomOut = document.getElementById('osm-zoom-out');
+    if (zoomIn) zoomIn.disabled = mapState.zoom >= 18;
+    if (zoomOut) zoomOut.disabled = mapState.zoom <= 9;
   }
 
   function focusMapStop(stopId, scrollTimeline = true) {
@@ -1040,6 +1045,8 @@
     const closeBtn = document.getElementById('map-close-btn');
     const zoomInBtn = document.getElementById('map-zoom-in');
     const zoomOutBtn = document.getElementById('map-zoom-out');
+    const osmZoomInBtn = document.getElementById('osm-zoom-in');
+    const osmZoomOutBtn = document.getElementById('osm-zoom-out');
     const fitBtn = document.getElementById('map-fit-btn');
 
     if (toggleBtn) {
@@ -1091,6 +1098,24 @@
       });
     }
 
+    if (osmZoomInBtn) {
+      osmZoomInBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mapState.zoom = Math.min(18, mapState.zoom + 1);
+        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
+        renderOsmMap(dayObj);
+      });
+    }
+
+    if (osmZoomOutBtn) {
+      osmZoomOutBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mapState.zoom = Math.max(9, mapState.zoom - 1);
+        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
+        renderOsmMap(dayObj);
+      });
+    }
+
     if (fitBtn) {
       fitBtn.addEventListener('click', () => {
         const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
@@ -1102,7 +1127,7 @@
 
     if (viewport) {
       viewport.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.osm-marker') || e.target.closest('.osm-attribution')) return;
+        if (e.target.closest('.osm-marker') || e.target.closest('.osm-attribution') || e.target.closest('.osm-zoom-controls')) return;
         mapState.dragging = true;
         mapState.dragStartX = e.clientX;
         mapState.dragStartY = e.clientY;
