@@ -905,7 +905,7 @@
       return;
     }
 
-    // Tiles vs Offline SVG (using CartoDB Voyager OSM-based tiles to avoid OSM file:// referrer blocks)
+    // Tiles vs Offline SVG (standard OpenStreetMap tiles do not require an API key)
     const showOffline = provider === 'offline' || mapState.useOfflineSvg || !navigator.onLine;
     if (showOffline) {
       tilesLayer.innerHTML = '';
@@ -914,7 +914,7 @@
       if (modeBadge) modeBadge.textContent = '離線示意路線圖（按座標精準繪製）';
     } else {
       offlineSvg.style.display = 'none';
-      if (modeBadge) modeBadge.textContent = `CARTO / OSM 互動路線圖 · Z${zoom}`;
+      if (modeBadge) modeBadge.textContent = `OpenStreetMap 互動路線圖 · Z${zoom}`;
 
       const startTileX = Math.floor(topLeftX / TILE_SIZE);
       const endTileX = Math.floor((topLeftX + width) / TILE_SIZE);
@@ -924,20 +924,16 @@
       tilesLayer.innerHTML = '';
       mapState.tileFailedCount = 0;
       mapState.tileLoadedCount = 0;
-      const subdomains = ['a', 'b', 'c', 'd'];
-
       for (let tx = startTileX; tx <= endTileX; tx++) {
         for (let ty = startTileY; ty <= endTileY; ty++) {
           if (ty < 0 || ty >= maxTile) continue;
           const wrappedX = ((tx % maxTile) + maxTile) % maxTile;
-          const sub = subdomains[(Math.abs(wrappedX + ty)) % subdomains.length];
           const img = document.createElement('img');
           img.alt = '';
           img.decoding = 'async';
-          img.referrerPolicy = 'no-referrer';
           img.style.left = `${Math.round(tx * TILE_SIZE - topLeftX)}px`;
           img.style.top = `${Math.round(ty * TILE_SIZE - topLeftY)}px`;
-          img.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${zoom}/${wrappedX}/${ty}.png`;
+          img.src = `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${ty}.png`;
           img.addEventListener('load', () => {
             mapState.tileLoadedCount += 1;
           });
