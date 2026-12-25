@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Tokyo 2027">
+  <rect width="192" height="192" rx="40" fill="#1D3557"/>
+  <circle cx="96" cy="96" r="56" fill="#C84B31" opacity="0.92"/>
+  <!-- Stylized Torii gate -->
+  <path d="M40 72 H152 V83 H40 Z" fill="#FAF7F2"/>
+  <path d="M52 62 Q96 70 140 62 L143 70 Q96 78 49 70 Z" fill="#FAF7F2"/>
+  <rect x="64" y="83" width="12" height="62" rx="2" fill="#FAF7F2"/>
+  <rect x="116" y="83" width="12" height="62" rx="2" fill="#FAF7F2"/>
+  <rect x="52" y="96" width="88" height="9" rx="2" fill="#FAF7F2"/>
+  <rect x="90" y="79" width="12" height="20" rx="1" fill="#1D3557"/>
+</svg>
