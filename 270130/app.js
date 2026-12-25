@@ -159,11 +159,35 @@
       return;
     }
 
+    const reloadedForUpdateKey = 'tokyo_270130_sw_reloaded';
+    try {
+      sessionStorage.removeItem(reloadedForUpdateKey);
+    } catch {
+      /* Continue without the reload guard if sessionStorage is unavailable */
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      try {
+        sessionStorage.setItem(reloadedForUpdateKey, '1');
+      } catch {
+        /* Reload may still proceed if sessionStorage is unavailable */
+      }
+      window.location.reload();
+    }, { once: true });
+
     navigator.serviceWorker
-      .register('./sw.js')
+      .register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => {
         swRegistration = reg;
         updateOnlineStatus();
+
+        const checkForUpdates = () => {
+          if (navigator.onLine) reg.update();
+        };
+
+        checkForUpdates();
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) checkForUpdates();
+        });
       })
       .catch(() => {
         updateOnlineStatus();

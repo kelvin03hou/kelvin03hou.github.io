@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokyo-2027-offline-v8';
+const CACHE_NAME = 'tokyo-2027-offline-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -32,40 +32,43 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Refresh cache in the background when online
-        fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.ok) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(event.request, networkResponse.clone());
-              });
-            }
-          })
-          .catch(() => {
-            /* Offline: silently keep serving cached version */
-          });
-        return cachedResponse;
-      }
+  const requestUrl = new URL(event.request.url);
+  const isSameOrigin = requestUrl.origin === self.location.origin;
 
-      return fetch(event.request)
+  if (isSameOrigin) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
         .then((networkResponse) => {
           if (networkResponse && networkResponse.ok) {
             const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, copy);
-            });
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return networkResponse;
         })
-        .catch(() => {
+        .catch(async () => {
+          const cachedResponse = await caches.match(event.request);
+          if (cachedResponse) return cachedResponse;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }
           return new Response('Offline', { status: 503, statusText: 'Offline' });
-        });
-    })
+        })
+    );
+    return;
+  }
+
+  // Map tiles remain network-first and are only cached as a visual fallback.
+  event.respondWith(
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.ok) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(event.request).then((cachedResponse) =>
+        cachedResponse || new Response('Offline', { status: 503, statusText: 'Offline' })
+      ))
   );
 });
