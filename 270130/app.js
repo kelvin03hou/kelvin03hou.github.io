@@ -13,8 +13,8 @@
     mapOpen: false,
     mapProvider: 'route', // 'route' | 'gmap' | 'offline'
     customHotel: {
-      name: '',
-      address: '',
+      name: 'JR東日本大都會大飯店池袋',
+      address: '東京都豊島区西池袋1丁目6-1',
       latestCheckIn: ''
     }
   };
@@ -46,13 +46,18 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaultState };
       const parsed = JSON.parse(raw);
+      const savedHotel = parsed.customHotel || {};
       return {
         ...defaultState,
         ...parsed,
         selectedMeals: parsed.selectedMeals || {},
         checkedItems: parsed.checkedItems || {},
         customChecklist: Array.isArray(parsed.customChecklist) ? parsed.customChecklist : [],
-        customHotel: parsed.customHotel || { name: '', address: '', latestCheckIn: '' }
+        customHotel: {
+          name: String(savedHotel.name || '').trim() || 'JR東日本大都會大飯店池袋',
+          address: String(savedHotel.address || '').trim() || '東京都豊島区西池袋1丁目6-1',
+          latestCheckIn: String(savedHotel.latestCheckIn || '').trim()
+        }
       };
     } catch {
       return { ...defaultState };
@@ -296,7 +301,7 @@
     const custom = state.customHotel || {};
     const hotelSearchQuery = custom.name
       ? `${custom.name} ${custom.address || '東京'}`
-      : '新宿駅 東京';
+      : 'JR東日本大都會大飯店池袋 東京都豊島区西池袋1丁目6-1';
     const konbiniNearQuery = custom.name
       ? `convenience store near ${custom.name} Tokyo`
       : 'convenience store near Shinjuku Station West Exit Tokyo';
@@ -338,7 +343,7 @@
             ${escapeHtml(info.latestCheckInNotice)}
           </div>
           <div class="map-ext-links">
-            <a href="${buildGoogleMapsUrl(hotelSearchQuery)}" target="_blank" rel="noopener noreferrer">${custom.name ? '開啟我的酒店 Google Maps ↗' : '開啟新宿駅參考地標 ↗'}</a>
+            <a href="${buildGoogleMapsUrl(hotelSearchQuery)}" target="_blank" rel="noopener noreferrer">開啟 JR東日本大都會大飯店池袋 Google Maps ↗</a>
             <a href="${buildGoogleMapsUrl(konbiniNearQuery)}" target="_blank" rel="noopener noreferrer">搜尋酒店附近全部便利店 ↗</a>
           </div>
         </div>
@@ -347,7 +352,7 @@
           <h3 class="meal-section-title" style="margin-bottom:0.2rem;">填入我的實際酒店（離線保存）</h3>
           <p class="section-desc">確定酒店後填寫於此，會自動更新上方「最遲 Check-in」與一鍵便利店搜尋連結。</p>
           <form class="hotel-custom-form" id="hotel-custom-form">
-            <input type="text" id="hotel-name-input" placeholder="酒店名稱（例如：新宿格拉斯麗酒店 / Hotel Gracery Shinjuku）" value="${escapeHtml(custom.name || '')}" />
+            <input type="text" id="hotel-name-input" placeholder="酒店名稱（例如：JR東日本大都會大飯店池袋）" value="${escapeHtml(custom.name || '')}" />
             <input type="text" id="hotel-addr-input" placeholder="酒店地址（選填）" value="${escapeHtml(custom.address || '')}" />
             <input type="text" id="hotel-latest-input" placeholder="最遲 Check-in 時間（例如：23:00）" value="${escapeHtml(custom.latestCheckIn || '')}" />
             <div>
