@@ -785,6 +785,22 @@ tbody tr.total-row td {
   align-items: start;
 }
 
+.timeline-detail {
+  line-height: 1.7;
+}
+
+.timeline-item:first-child .timeline-card {
+  border-left: 4px solid var(--indigo);
+}
+
+.day-banner {
+  margin-bottom: 1.4rem;
+}
+
+.meal-section-title {
+  letter-spacing: 0.02em;
+}
+
 .timeline-item.is-highlight .timeline-card {
   border-color: rgba(200, 75, 49, 0.45);
   background: linear-gradient(to right, #fffaf8, #ffffff);

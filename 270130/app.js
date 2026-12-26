@@ -4,13 +4,13 @@
   const STORAGE_KEY = 'tokyo_2027_trip_state_v1';
 
   const defaultState = {
-    activeView: 'overview',
+    activeView: 'days',
     activeDay: 1,
     selectedMeals: {}, // { "1-晚餐": "d1-dinner-1", ... }
     checkedItems: {},  // { "chk-shibuya-sky": true, ... }
     customChecklist: [], // [{ id, group, text }]
     fxRate: 0.051,
-    mapOpen: true,
+    mapOpen: false,
     mapProvider: 'route', // 'route' | 'gmap' | 'offline'
     customHotel: {
       name: '',
@@ -1554,6 +1554,8 @@
   }
 
   function switchView(viewName) {
+    const allowedViews = ['days', 'food', 'landmarks', 'budget'];
+    if (!allowedViews.includes(viewName)) viewName = 'days';
     state.activeView = viewName;
     saveState();
 
@@ -1579,7 +1581,7 @@
     });
 
     document.getElementById('brand-home-btn').addEventListener('click', () => {
-      switchView('overview');
+      switchView('days');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -1592,15 +1594,13 @@
 
   function renderAll() {
     renderHero();
-    renderOverview();
     renderDayDetail();
-    renderFujiSpecial();
     renderFoodGuide();
     renderLandmarks();
     renderBudgetTable();
     renderBudgetMetrics();
     renderChecklist();
-    switchView(state.activeView || 'overview');
+    switchView(state.activeView === 'days' ? 'days' : state.activeView || 'days');
   }
 
   async function init() {
