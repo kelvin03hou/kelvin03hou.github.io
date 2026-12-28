@@ -855,6 +855,20 @@ tbody tr.total-row td {
   margin-bottom: 0.3rem;
 }
 
+.timeline-type-icon {
+  display: inline-flex;
+  flex: 0 0 1.65rem;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--washi-border);
+  border-radius: 50%;
+  background: var(--washi-bg);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
 .timeline-title {
   font-weight: 700;
   font-size: 1rem;

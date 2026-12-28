@@ -73,6 +73,39 @@
     return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   }
 
+  function getTimelineIcon(item) {
+    const text = `${item.title} ${item.detail || ''}`;
+    if (item.type === 'flight' || (!item.type && /航班|起飛/.test(text))) {
+      return { emoji: '✈️', label: '航班' };
+    }
+    if (item.type === 'transport' || !item.type) {
+      if (/寄存行李/.test(text)) return { emoji: '🧳', label: '行李寄存' };
+      if (/私家車|自駕|租車|的士|計程車|taxi/i.test(text)) return { emoji: '🚗', label: '汽車' };
+      if (/渡輪|輪渡|渡船|搭船/.test(text)) return { emoji: '⛴️', label: '渡輪' };
+      const hasBus = /機場快線|高速巴士|巴士|Busta|bus/i.test(text);
+      const hasRail = /JR|鐵路|地鐵|捷運|電車|列車|N'EX|Skyliner|富士回遊|車站|站|駅/.test(text);
+      if (hasBus && hasRail) return { emoji: '🚆🚌', label: '列車或巴士' };
+      if (hasBus) return { emoji: '🚌', label: '巴士' };
+      if (hasRail) {
+        return { emoji: '🚆', label: '列車／鐵路' };
+      }
+      if (/機場|成田|香港機場/.test(text)) return { emoji: '🛬', label: '機場' };
+    }
+    const typeIcons = {
+      hotel: { emoji: '🏨', label: '住宿' },
+      food: { emoji: '🍽️', label: '餐飲' },
+      shop: { emoji: '🛍️', label: '購物' },
+      walk: { emoji: '🚶', label: '步行' },
+      highlight: { emoji: '⭐', label: '重點景點' },
+      sight: { emoji: '📍', label: '景點' }
+    };
+    if (item.type === 'sight' && /車站|站$|駅/.test(item.title)) {
+      return { emoji: '🚉', label: '車站' };
+    }
+    if (/早餐|午餐|晚餐|下午茶/.test(item.title)) return { emoji: '🍽️', label: '餐飲' };
+    return typeIcons[item.type] || { emoji: '📍', label: '行程' };
+  }
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -361,8 +394,9 @@
       .join('');
 
     const timelineHtml = f.timeline
-      .map(
-        (item, idx) => `
+      .map((item, idx) => {
+        const icon = getTimelineIcon(item);
+        return `
         <div class="timeline-item ${item.highlight ? 'is-highlight' : ''}">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
@@ -370,6 +404,7 @@
             <div>
               <div class="timeline-title-row">
                 <span class="badge badge-indigo" style="padding:0.08rem 0.45rem;">#${idx + 1}</span>
+                <span class="timeline-type-icon" role="img" aria-label="${escapeHtml(icon.label)}" title="${escapeHtml(icon.label)}">${icon.emoji}</span>
                 <span class="timeline-title">${escapeHtml(item.title)}</span>
                 ${item.highlight ? '<span class="badge badge-vermilion">必拍代表景</span>' : ''}
               </div>
@@ -377,8 +412,8 @@
               <a href="${buildGoogleMapsUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="timeline-gmap-link" style="margin-left:0;">Google Maps ↗</a>
             </div>
           </div>
-        </div>`
-      )
+        </div>`;
+      })
       .join('');
 
     container.innerHTML = `
@@ -480,6 +515,7 @@
               : item.type === 'shop'
                 ? 'is-shop'
                 : '';
+        const icon = getTimelineIcon(item);
         const gmapUrl = buildGoogleMapsUrl(item.mapQuery || item.title, item.lat, item.lng);
         return `
           <div class="timeline-item ${cls}">
@@ -488,6 +524,7 @@
               <div class="timeline-time">${escapeHtml(item.time)}</div>
               <div>
                 <div class="timeline-title-row">
+                  <span class="timeline-type-icon" role="img" aria-label="${escapeHtml(icon.label)}" title="${escapeHtml(icon.label)}">${icon.emoji}</span>
                   <span class="timeline-title">${escapeHtml(item.title)}</span>
                   ${item.booking ? '<span class="badge badge-gold">需預約</span>' : ''}
                 </div>

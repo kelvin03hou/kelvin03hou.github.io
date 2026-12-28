@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokyo-2027-offline-v13';
+const CACHE_NAME = 'tokyo-2027-offline-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
