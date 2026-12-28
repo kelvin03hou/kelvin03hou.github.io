@@ -34,6 +34,7 @@
 
       <nav class="nav-tabs" aria-label="主導覽">
         <button class="nav-tab active" data-view="days" type="button">每日行程</button>
+        <button class="nav-tab" data-view="taxfree" type="button">退稅攻略</button>
         <button class="nav-tab" data-view="food" type="button">美食指南</button>
         <button class="nav-tab" data-view="landmarks" type="button">地標備選</button>
         <button class="nav-tab" data-view="budget" type="button">預算清單</button>
@@ -78,6 +79,92 @@
       </div>
       <div class="day-selector" id="day-selector" role="tablist" aria-label="選擇日期"></div>
       <div id="day-detail-container"></div>
+    </section>
+
+    <section id="view-taxfree" class="view-section" aria-label="退稅攻略">
+      <div class="section-heading">
+        <h2>退稅攻略 <span class="jp-stamp">免稅</span></h2>
+        <p class="section-desc">按行程購物店舖確認退款服務；成田 T2 須先辦海關確認，再寄艙。</p>
+      </div>
+
+      <div class="card taxfree-notice">
+        <strong>2026 年 11 月起採用「先付含稅價、出境確認後退款」</strong>
+        <p>店舖自行選擇退款服務商，因此沒有一個通用退稅 App。若店舖使用 J-TaxRefund，透過店內／收據 QR 開啟網頁即可，毋須安裝 App；其他平台也只按店舖提供的 QR 或連結登記。不要只憑品牌名稱預先輸入護照或信用卡資料。</p>
+      </div>
+
+      <h3 class="meal-section-title">行程購物店舖：退款 App／服務對照</h3>
+      <div class="taxfree-store-grid">
+        <article class="card taxfree-store-card">
+          <h4>UNIQLO 新宿本店、銀座旗艦店</h4>
+          <p><strong>退款服務：</strong><a href="https://j-taxfree.jp/service/j-taxrefund/" target="_blank" rel="noopener noreferrer">J-TaxRefund</a>（網頁，並非 App）。</p>
+          <p>按店內或收據 QR 登記退款方式。UNIQLO 官方公布退稅退款由 J&amp;J Tax Free 處理；到店時仍以該分店提供的指示為準。</p>
+          <a class="taxfree-source-link" href="https://www.uniqlo.com/jp/ja/special-feature/tax-free" target="_blank" rel="noopener noreferrer">UNIQLO 官方退稅說明</a>
+        </article>
+
+        <article class="card taxfree-store-card">
+          <h4>伊勢丹新宿 Men's 館</h4>
+          <p><strong>退款 App：</strong>官方新制公告未指名旅客端 App／退款服務商；按店內免稅櫃位或收據指示辦理。</p>
+          <p>MITSUKOSHI ISETAN JAPAN App 是購物優惠／會員服務，不應當作退稅 App。付款及退款方式以伊勢丹當日公告為準。</p>
+          <a class="taxfree-source-link" href="https://www.isetan.mistore.jp/common/important_news/importantnews_detail024.html" target="_blank" rel="noopener noreferrer">三越伊勢丹新免稅制度公告</a>
+          <a class="taxfree-source-link" href="https://cp.mistore.jp/global/en/app/rewards.html" target="_blank" rel="noopener noreferrer">MITSUKOSHI ISETAN JAPAN App 優惠說明</a>
+        </article>
+
+        <article class="card taxfree-store-card">
+          <h4>LUMINE EST（HARE、RAGEBLUE、niko and...、Urban Research）</h4>
+          <p><strong>退款 App：</strong>LUMINE 公開說明列有免稅櫃位及參與店舖，但沒有指名旅客端 App。</p>
+          <p>先確認店舖是否參與；由免稅櫃位處理的店舖，帶齊當日收據及商品前往櫃位。部分店舖須各自辦理，請以現場 QR／櫃位指示為準。</p>
+          <a class="taxfree-source-link" href="https://www.lumine.ne.jp/taxfree/" target="_blank" rel="noopener noreferrer">LUMINE 官方免稅說明</a>
+        </article>
+
+        <article class="card taxfree-store-card">
+          <h4>其他購物店舖（逐間分店確認）</h4>
+          <p><strong>退款 App／服務：</strong>目前無法從各品牌公開資料確認以下品牌各分店使用哪個平台；商場租戶亦可能與商場共用或自設服務。</p>
+          <ul>
+            <li>新宿 Flags、ABC-MART</li>
+            <li>BEAMS、UNITED ARROWS、FREAK'S STORE、Journal Standard</li>
+            <li>Human Made、Supreme、BAPE、Stüssy、Carhartt WIP、NEIGHBORHOOD</li>
+            <li>atmos、Kicks Lab、Nike、New Balance、Adidas</li>
+            <li>澀谷 PARCO（Porter、Stone Island 等）、Dover Street Market Ginza</li>
+            <li>Solamachi、上野阿美橫丁、東京車站一番街</li>
+          </ul>
+          <p>結帳前問店員「退稅由哪個服務商處理？要用 App 還是掃 QR 網頁？」只使用店舖當場提供的連結；不要把其他店舖的 App／帳戶當作通用退稅服務。</p>
+        </article>
+      </div>
+
+      <h3 class="meal-section-title">離境流程</h3>
+      <ol class="taxfree-steps">
+        <li><strong>購物時：</strong>出示本人護照，確認店舖參與退稅；一般需在同一店舖消費滿未稅 ¥5,000。領取退款服務 QR／連結，登記護照及退款方式，並保留收據。</li>
+        <li><strong>到成田 T2 後、寄艙前：</strong>帶護照及所有退稅商品，先到海關退稅確認點；可用 Visit Japan Web（T2 出境區保安檢查前 3F 的 <code>jcustoms</code> Wi-Fi）或現場 KIOSK。若被要求檢查，須出示商品。</li>
+        <li><strong>海關確認後：</strong>按店舖／退款服務商登記的方式收款。只有支援該服務商的現金機台可領日圓現金；信用卡、電子支付或銀行退款則按店舖提供的網上流程處理。</li>
+      </ol>
+      <p class="taxfree-warning"><strong>重要：</strong>購買日起 90 日內須完成出境確認。必須在寄艙前處理，所有退稅商品須帶離日本並能取出供海關查驗；不要先把商品放進已寄艙行李。海關確認點不是通用的現金退款櫃位。</p>
+
+      <h3 class="meal-section-title">成田機場 T2：確認點與現金機台</h3>
+      <div class="taxfree-airport-grid">
+        <article class="card taxfree-airport-card">
+          <h4>海關退稅確認（保安檢查前）</h4>
+          <p><strong>T2 本館 3F｜05:30–23:00</strong></p>
+          <p>辦理出境商品確認；先在這裡完成護照／商品確認，再去航空公司寄艙。</p>
+        </article>
+        <article class="card taxfree-airport-card">
+          <h4>Self Tax Refund 現金機台（保安檢查前）</h4>
+          <p><strong>T2 本館 3F｜06:00–24:00</strong></p>
+          <p>只付日圓現金；只支援相容的退款服務商，並可能收取費用。</p>
+        </article>
+        <article class="card taxfree-airport-card">
+          <h4>CASH JAPAN 現金機台（保安檢查後）</h4>
+          <p><strong>T2 本館 3F、衛星樓 3F｜24 小時</strong></p>
+          <p>只付日圓現金；可用服務商及退款資格以機台營運商名單為準。</p>
+        </article>
+      </div>
+      <p class="section-desc taxfree-note">現金機台不是人人都可用；部分店舖不提供機場現金退款。出發當日先完成海關確認，不要等到保安檢查後才處理。</p>
+
+      <div class="taxfree-sources">
+        <strong>官方資料</strong>
+        <a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm" target="_blank" rel="noopener noreferrer">日本國稅廳</a>
+        <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener noreferrer">觀光廳旅客指南</a>
+        <a href="https://www.narita-airport.jp/en/service/exchange/taxrefund/" target="_blank" rel="noopener noreferrer">成田機場退稅流程及位置</a>
+      </div>
     </section>
 
     <!-- View 3: Food Guide -->

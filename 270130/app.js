@@ -984,7 +984,7 @@
   }
 
   function switchView(viewName) {
-    const allowedViews = ['days', 'food', 'landmarks', 'budget'];
+    const allowedViews = ['days', 'taxfree', 'food', 'landmarks', 'budget'];
     if (!allowedViews.includes(viewName)) viewName = 'days';
     state.activeView = viewName;
     saveState();
