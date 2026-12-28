@@ -10,8 +10,6 @@
     checkedItems: {},  // { "chk-shibuya-sky": true, ... }
     customChecklist: [], // [{ id, group, text }]
     fxRate: 0.051,
-    mapOpen: false,
-    mapProvider: 'route', // 'route' | 'gmap' | 'offline'
     customHotel: {
       name: 'JR東日本大都會大飯店池袋',
       address: '東京都豊島区西池袋1丁目6-1',
@@ -23,23 +21,6 @@
   let state = loadState();
   let swRegistration = null;
   let dataSourceMode = 'json'; // 'json' | 'fallback' | 'cache'
-
-  // OpenStreetMap Sidecar State (vanilla Web Mercator slippy map + offline SVG fallback)
-  const mapState = {
-    centerLat: 35.6812,
-    centerLng: 139.7671,
-    zoom: 13,
-    activeStopId: null,
-    tileFailedCount: 0,
-    tileLoadedCount: 0,
-    useOfflineSvg: !navigator.onLine,
-    dragging: false,
-    dragStartX: 0,
-    dragStartY: 0,
-    dragStartWorldX: 0,
-    dragStartWorldY: 0,
-    initialized: false
-  };
 
   function loadState() {
     try {
@@ -199,24 +180,6 @@
       });
   }
 
-  function computeCountdown() {
-    const el = document.getElementById('hero-countdown');
-    if (!el) return;
-    const departure = new Date('2027-01-30T10:50:00+08:00');
-    const returnEnd = new Date('2027-02-04T21:20:00+08:00');
-    const now = new Date();
-    const diffMs = departure - now;
-
-    if (now >= departure && now <= returnEnd) {
-      el.textContent = '旅程進行中 🗼';
-    } else if (diffMs > 0) {
-      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-      el.textContent = `倒數 ${days} 日出發`;
-    } else {
-      el.textContent = '旅程已圓滿結束';
-    }
-  }
-
   function renderHero() {
     const { meta } = tripData;
     document.title = `${meta.title}｜離線行程表`;
@@ -224,9 +187,6 @@
     document.getElementById('hero-title').textContent = meta.title;
     document.getElementById('hero-subtitle').textContent = meta.subtitle;
     document.getElementById('hero-tagline').textContent = meta.tagline;
-    document.getElementById('hero-temp').textContent = meta.seasonTemp;
-    document.getElementById('hero-sunset').textContent = meta.sunsetTime;
-    computeCountdown();
   }
 
   function renderOverview() {
@@ -460,7 +420,6 @@
         <button class="day-pill ${d.day === state.activeDay ? 'active' : ''}" data-day="${d.day}" type="button">
           <span class="day-pill-num">Day ${d.day}</span>
           <span class="day-pill-date">${escapeHtml(d.shortDate)}（${escapeHtml(d.weekday)}）</span>
-          <span class="day-pill-tag">${escapeHtml(d.tag)}</span>
         </button>`
       )
       .join('');
@@ -480,52 +439,38 @@
     const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
     const container = document.getElementById('day-detail-container');
 
-    const zonesHtml = dayObj.shoppingZones
-      ? `<div class="shopping-zones">
+    const extrasHtml = dayObj.callout || dayObj.shoppingZones || dayObj.igSpots?.length
+      ? `<details class="itinerary-extras">
+          <summary>行程備註及備選景點</summary>
+          ${dayObj.callout ? `<div class="route-callout">${escapeHtml(dayObj.callout)}</div>` : ''}
           ${dayObj.shoppingZones
-            .map(
-              (z) => `
-            <div class="zone-card">
-              <h4>${escapeHtml(z.zone)}</h4>
-              <ul>${z.stores.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
-            </div>`
-            )
-            .join('')}
-        </div>`
-      : '';
-
-    const calloutHtml = dayObj.callout
-      ? `<div class="route-callout">${escapeHtml(dayObj.callout)}</div>`
-      : '';
-
-    const igSpotsHtml = dayObj.igSpots && dayObj.igSpots.length
-      ? `<div class="ig-spots-panel">
-          <h4>📸 順路 IG Reels 熱門打卡機位（可選加插）</h4>
-          ${dayObj.igSpots
-            .map(
-              (s, idx) => {
-                const gmapUrl = buildGoogleMapsUrl(s.mapQuery, s.lat, s.lng);
-                return `
-            <div class="ig-spot-row">
-              <div>
-                <strong>${escapeHtml(s.name)}</strong> <span class="badge badge-gold">${escapeHtml(s.area)}</span><br/>
-                <span style="color:var(--ink-secondary);">${escapeHtml(s.tip)}</span>
-              </div>
-              <div class="ig-spot-actions">
-                <button type="button" class="ig-spot-btn" data-focus-stop="ig-${idx}">📍 地圖查看</button>
-                <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="ig-spot-link">Google Maps ↗</a>
-              </div>
-            </div>`;
-              }
-            )
-            .join('')}
-        </div>`
+            ? `<div class="shopping-zones">
+                ${dayObj.shoppingZones.map((z) => `
+                  <div class="zone-card">
+                    <h4>${escapeHtml(z.zone)}</h4>
+                    <ul>${z.stores.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+                  </div>`).join('')}
+              </div>`
+            : ''}
+          ${dayObj.igSpots?.length
+            ? `<div class="ig-spots-panel">
+                <h4>可選打卡景點</h4>
+                ${dayObj.igSpots.map((spot) => `
+                  <div class="ig-spot-row">
+                    <div>
+                      <strong>${escapeHtml(spot.name)}</strong>
+                      <span class="badge badge-gold">${escapeHtml(spot.area)}</span>
+                      <p class="timeline-detail">${escapeHtml(spot.tip)}</p>
+                    </div>
+                    <a href="${buildGoogleMapsUrl(spot.mapQuery, spot.lat, spot.lng)}" target="_blank" rel="noopener noreferrer" class="ig-spot-link">Google Maps ↗</a>
+                  </div>`).join('')}
+              </div>`
+            : ''}
+        </details>`
       : '';
 
     const timelineHtml = dayObj.timeline
-      .map((item, idx) => {
-        const stopId = `t-${idx}`;
-        const isMapActive = mapState.activeStopId === stopId;
+      .map((item) => {
         const cls = item.highlight
           ? 'is-highlight'
           : item.type === 'hotel'
@@ -535,28 +480,21 @@
               : item.type === 'shop'
                 ? 'is-shop'
                 : '';
-        const hasCoords = typeof item.lat === 'number' && typeof item.lng === 'number';
-        const gmapUrl = hasCoords
-          ? buildGoogleMapsUrl(item.mapQuery, item.lat, item.lng)
-          : '';
+        const gmapUrl = buildGoogleMapsUrl(item.mapQuery || item.title, item.lat, item.lng);
         return `
-          <div class="timeline-item ${cls}" data-timeline-stop="${stopId}">
+          <div class="timeline-item ${cls}">
             <div class="timeline-dot"></div>
-            <div class="timeline-card ${isMapActive ? 'is-map-active' : ''}">
+            <div class="timeline-card">
               <div class="timeline-time">${escapeHtml(item.time)}</div>
               <div>
                 <div class="timeline-title-row">
-                  <span class="badge badge-indigo" style="padding:0.08rem 0.45rem;">#${idx + 1}</span>
                   <span class="timeline-title">${escapeHtml(item.title)}</span>
-                  ${item.type === 'hotel' ? '<span class="badge badge-matcha">酒店行程</span>' : ''}
-                  ${item.highlight ? '<span class="badge badge-vermilion">黃昏夜景重點</span>' : ''}
-                  ${item.booking ? '<span class="badge badge-gold">需提前預約</span>' : ''}
+                  ${item.booking ? '<span class="badge badge-gold">需預約</span>' : ''}
                 </div>
                 <p class="timeline-detail">${escapeHtml(item.detail)}</p>
-                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.25rem;">
+                <div class="timeline-meta">
                   ${item.cost ? `<span class="timeline-cost">${escapeHtml(item.cost)}</span>` : ''}
-                  ${hasCoords ? `<button type="button" class="timeline-pin-btn" data-focus-stop="${stopId}">📍 地圖定位</button>` : ''}
-                  ${hasCoords ? `<a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="timeline-gmap-link">Google Maps ↗</a>` : ''}
+                  <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="timeline-gmap-link">Google Maps ↗</a>
                 </div>
               </div>
             </div>
@@ -606,46 +544,25 @@
 
     container.innerHTML = `
       <div class="day-banner">
-        <div class="day-banner-top">
-          <span class="badge badge-indigo">Day ${dayObj.day}</span>
-          <span class="badge badge-vermilion">${escapeHtml(dayObj.date)}</span>
-          <span class="badge badge-matcha">${escapeHtml(dayObj.tag)}</span>
-        </div>
-        <h3>${escapeHtml(dayObj.theme)}</h3>
-        <p class="day-banner-area">主要區域：${escapeHtml(dayObj.area)}</p>
-        ${calloutHtml}
-        ${zonesHtml}
-        ${igSpotsHtml}
+        <p class="day-banner-date">Day ${dayObj.day} · ${escapeHtml(dayObj.date)}</p>
+        <p class="day-banner-area">${escapeHtml(dayObj.area)}</p>
       </div>
 
-      <h3 class="meal-section-title">詳細時間表 <span class="badge badge-indigo">${dayObj.timeline.length} 個時段</span></h3>
+      <h3 class="meal-section-title">行程安排</h3>
       <div class="timeline">${timelineHtml}</div>
+      ${extrasHtml}
 
-      <h3 class="meal-section-title">當日美食三選一 <span class="badge badge-vermilion">點擊選擇並自動計數</span></h3>
-      <p class="section-desc" style="margin-bottom:1rem;">所有選擇將儲存在本機瀏覽器（離線保留），並自動統計於「預算清單」。</p>
-      ${mealsHtml}
+      <details class="day-meals">
+        <summary>用餐選擇與預算</summary>
+        <p class="section-desc">選擇餐點後會自動加入預算清單，並儲存在本機。</p>
+        ${mealsHtml}
+      </details>
 
       <div class="day-nav-footer">
         <button class="btn" type="button" id="prev-day-btn" ${dayObj.day <= 1 ? 'disabled' : ''}>← 上一日</button>
         <button class="btn btn-primary" type="button" id="next-day-btn" ${dayObj.day >= tripData.days.length ? 'disabled' : ''}>下一日 →</button>
       </div>
     `;
-
-    container.querySelectorAll('[data-focus-stop]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const stopId = btn.getAttribute('data-focus-stop');
-        if (!state.mapOpen) {
-          state.mapOpen = true;
-          saveState();
-          applyMapSidebarState();
-        }
-        focusMapStop(stopId, false);
-        if (window.innerWidth <= 1020) {
-          const sidecar = document.getElementById('map-sidecar');
-          if (sidecar) sidecar.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    });
 
     container.querySelectorAll('.meal-option').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -660,7 +577,6 @@
         }
         saveState();
         renderDayDetail();
-        renderOverview();
         renderBudgetMetrics();
       });
     });
@@ -684,497 +600,6 @@
       });
     }
 
-    syncSidecarMapForDay(dayObj);
-  }
-
-  /* ---------- OpenStreetMap Sidecar Engine ---------- */
-  const TILE_SIZE = 256;
-
-  function latLngToWorldPx(lat, lng, zoom) {
-    const scale = TILE_SIZE * Math.pow(2, zoom);
-    const sinLat = Math.sin((lat * Math.PI) / 180);
-    const clamped = Math.max(-0.9999, Math.min(0.9999, sinLat));
-    const x = ((lng + 180) / 360) * scale;
-    const y = (0.5 - Math.log((1 + clamped) / (1 - clamped)) / (4 * Math.PI)) * scale;
-    return { x, y };
-  }
-
-  function worldPxToLatLng(x, y, zoom) {
-    const scale = TILE_SIZE * Math.pow(2, zoom);
-    const lng = (x / scale) * 360 - 180;
-    const n = Math.PI - (2 * Math.PI * y) / scale;
-    const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-    return { lat, lng };
-  }
-
-  function getDayStops(dayObj) {
-    const stops = [];
-    dayObj.timeline.forEach((item, idx) => {
-      if (typeof item.lat === 'number' && typeof item.lng === 'number') {
-        stops.push({
-          id: `t-${idx}`,
-          order: idx + 1,
-          badgeText: String(idx + 1),
-          title: item.title,
-          mapLabel: item.mapLabel || item.title,
-          mapQuery: item.mapQuery || '',
-          time: item.time,
-          detail: item.detail,
-          cost: item.cost || '',
-          type: item.highlight ? 'highlight' : item.type || 'sight',
-          lat: item.lat,
-          lng: item.lng,
-          skipFit: Boolean(item.skipFit),
-          isIg: false
-        });
-      }
-    });
-    if (Array.isArray(dayObj.igSpots)) {
-      dayObj.igSpots.forEach((s, idx) => {
-        stops.push({
-          id: `ig-${idx}`,
-          order: null,
-          badgeText: 'IG',
-          title: s.name,
-          mapLabel: s.mapLabel || s.name,
-          mapQuery: s.mapQuery || '',
-          time: '可選機位',
-          detail: s.tip,
-          cost: s.area,
-          type: 'ig',
-          lat: s.lat,
-          lng: s.lng,
-          skipFit: false,
-          isIg: true
-        });
-      });
-    }
-    return stops;
-  }
-
-  function applyMapSidebarState() {
-    const layout = document.getElementById('days-sidecar-layout');
-    const toggleBtn = document.getElementById('toggle-map-btn');
-    if (!layout || !toggleBtn) return;
-    layout.classList.toggle('map-collapsed', !state.mapOpen);
-    toggleBtn.textContent = state.mapOpen ? '隱藏地圖邊車' : '🗺 顯示地圖邊車';
-  }
-
-  function fitMapToStops(stops) {
-    const viewport = document.getElementById('osm-viewport');
-    const width = (viewport && viewport.clientWidth) || 400;
-    const height = (viewport && viewport.clientHeight) || 400;
-    const fitPts = stops.filter((s) => !s.skipFit);
-    const pts = fitPts.length ? fitPts : stops;
-    if (!pts.length) return;
-
-    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
-    pts.forEach((s) => {
-      if (s.lat < minLat) minLat = s.lat;
-      if (s.lat > maxLat) maxLat = s.lat;
-      if (s.lng < minLng) minLng = s.lng;
-      if (s.lng > maxLng) maxLng = s.lng;
-    });
-
-    mapState.centerLat = (minLat + maxLat) / 2;
-    mapState.centerLng = (minLng + maxLng) / 2;
-
-    if (pts.length === 1 || (Math.abs(maxLat - minLat) < 0.0005 && Math.abs(maxLng - minLng) < 0.0005)) {
-      mapState.zoom = 15;
-      return;
-    }
-
-    let bestZoom = 11;
-    for (let z = 16; z >= 9; z--) {
-      const p1 = latLngToWorldPx(maxLat, minLng, z);
-      const p2 = latLngToWorldPx(minLat, maxLng, z);
-      const dx = Math.abs(p2.x - p1.x);
-      const dy = Math.abs(p2.y - p1.y);
-      if (dx <= width * 0.72 && dy <= height * 0.68) {
-        bestZoom = z;
-        break;
-      }
-    }
-    mapState.zoom = bestZoom;
-  }
-
-  function renderMapStopCard(stop) {
-    const card = document.getElementById('map-stop-card');
-    if (!card) return;
-    if (!stop) {
-      card.innerHTML = `<div class="map-stop-card-desc">點擊地圖標記或左側行程項目，即可同步查看位置與路線。</div>`;
-      return;
-    }
-    const osmUrl = `https://www.openstreetmap.org/?mlat=${stop.lat}&mlon=${stop.lng}#map=16/${stop.lat}/${stop.lng}`;
-    const gmapUrl = buildGoogleMapsUrl(stop.mapQuery, stop.lat, stop.lng);
-    card.innerHTML = `
-      <div class="map-stop-card-top">
-        <span class="map-stop-card-title">${stop.isIg ? '📸 ' : `#${stop.order} `}${escapeHtml(stop.mapLabel)}</span>
-        <span class="badge ${stop.isIg ? 'badge-gold' : stop.type === 'highlight' ? 'badge-vermilion' : 'badge-indigo'}">${escapeHtml(stop.time)}</span>
-      </div>
-      <div class="map-stop-card-meta">${escapeHtml(stop.mapQuery || stop.title)}</div>
-      <p class="map-stop-card-desc">${escapeHtml(stop.detail)}</p>
-      <div class="map-ext-links">
-        <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
-        <a href="${osmUrl}" target="_blank" rel="noopener noreferrer">在 OpenStreetMap 開啟 ↗</a>
-      </div>
-    `;
-  }
-
-  function updateGoogleMapsEmbed(stop) {
-    const iframe = document.getElementById('gmap-iframe');
-    if (!iframe) return;
-    const z = stop ? 15 : Math.min(15, Math.max(11, mapState.zoom));
-    const q = stop && stop.mapQuery
-      ? encodeURIComponent(stop.mapQuery)
-      : `${(stop ? stop.lat : mapState.centerLat).toFixed(6)},${(stop ? stop.lng : mapState.centerLng).toFixed(6)}`;
-    const url = `https://maps.google.com/maps?q=${q}&z=${z}&output=embed&hl=zh-TW`;
-    if (iframe.getAttribute('src') !== url) {
-      iframe.setAttribute('src', url);
-    }
-  }
-
-  function syncMapProviderButtons() {
-    document.querySelectorAll('.map-provider-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-map-provider') === (state.mapProvider || 'route'));
-    });
-
-    const zoomIn = document.getElementById('osm-zoom-in');
-    const zoomOut = document.getElementById('osm-zoom-out');
-    if (zoomIn) zoomIn.disabled = mapState.zoom >= 18;
-    if (zoomOut) zoomOut.disabled = mapState.zoom <= 9;
-  }
-
-  function focusMapStop(stopId, scrollTimeline = true) {
-    const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-    const stops = getDayStops(dayObj);
-    const stop = stops.find((s) => s.id === stopId);
-    if (!stop) return;
-
-    mapState.activeStopId = stopId;
-    mapState.centerLat = stop.lat;
-    mapState.centerLng = stop.lng;
-    if (mapState.zoom < 14 && !stop.skipFit) {
-      mapState.zoom = 14;
-    }
-    renderOsmMap(dayObj);
-    renderMapStopCard(stop);
-
-    // Sync timeline highlight
-    document.querySelectorAll('.timeline-card').forEach((c) => c.classList.remove('is-map-active'));
-    const targetItem = document.querySelector(`[data-timeline-stop="${stopId}"]`);
-    if (targetItem) {
-      const card = targetItem.querySelector('.timeline-card');
-      if (card) card.classList.add('is-map-active');
-      if (scrollTimeline) {
-        targetItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-  }
-
-  function renderOfflineSchematicSvg(svgEl, width, height, pointsWithPos) {
-    const gridLines = [];
-    for (let x = 0; x < width; x += 48) {
-      gridLines.push(`<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="#dfd6c5" stroke-width="1" />`);
-    }
-    for (let y = 0; y < height; y += 48) {
-      gridLines.push(`<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#dfd6c5" stroke-width="1" />`);
-    }
-    const labels = pointsWithPos
-      .filter((p) => !p.stop.skipFit && p.x > 16 && p.x < width - 16 && p.y > 20 && p.y < height - 16)
-      .map(
-        (p) => `<text x="${p.x}" y="${p.y + 16}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d3557">${escapeHtml(p.stop.mapLabel)}</text>`
-      )
-      .join('');
-    svgEl.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svgEl.innerHTML = `
-      ${gridLines.join('')}
-      <g transform="translate(18, 22)" opacity="0.55">
-        <circle cx="0" cy="0" r="11" fill="#ffffff" stroke="#1d3557" stroke-width="1.2"/>
-        <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#c84b31">N</text>
-      </g>
-      <text x="12" y="${height - 10}" font-size="10" font-weight="600" fill="#717b8c">離線路線示意圖（連線後自動切換 OpenStreetMap）</text>
-      ${labels}
-    `;
-  }
-
-  function renderOsmMap(dayObj) {
-    const viewport = document.getElementById('osm-viewport');
-    const tilesLayer = document.getElementById('osm-tiles-layer');
-    const offlineSvg = document.getElementById('osm-offline-svg');
-    const routeSvg = document.getElementById('osm-route-svg');
-    const markersLayer = document.getElementById('osm-markers-layer');
-    const modeBadge = document.getElementById('map-mode-badge');
-    const titleEl = document.getElementById('map-day-title');
-    if (!viewport || !tilesLayer || !offlineSvg || !routeSvg || !markersLayer) return;
-
-    const width = viewport.clientWidth || 400;
-    const height = viewport.clientHeight || 400;
-    const zoom = mapState.zoom;
-    const centerWorld = latLngToWorldPx(mapState.centerLat, mapState.centerLng, zoom);
-    const topLeftX = centerWorld.x - width / 2;
-    const topLeftY = centerWorld.y - height / 2;
-    const maxTile = Math.pow(2, zoom);
-
-    if (titleEl) titleEl.textContent = `Day ${dayObj.day} 路線地圖（${dayObj.shortDate}）`;
-
-    const stops = getDayStops(dayObj);
-    const pointsWithPos = stops.map((stop) => {
-      const wp = latLngToWorldPx(stop.lat, stop.lng, zoom);
-      return {
-        stop,
-        x: wp.x - topLeftX,
-        y: wp.y - topLeftY
-      };
-    });
-
-    const provider = state.mapProvider || 'route';
-    syncMapProviderButtons();
-    viewport.classList.toggle('is-gmap', provider === 'gmap');
-
-    if (provider === 'gmap') {
-      const targetStop = stops.find((s) => s.id === mapState.activeStopId) || stops.find((s) => !s.skipFit) || stops[0];
-      updateGoogleMapsEmbed(targetStop);
-      if (modeBadge) modeBadge.textContent = navigator.onLine ? 'Google Maps 嵌入視窗（可縮放／街景）' : '目前離線，請切換「離線示意圖」';
-      return;
-    }
-
-    // Tiles vs Offline SVG (standard OpenStreetMap tiles do not require an API key)
-    const showOffline = provider === 'offline' || mapState.useOfflineSvg || !navigator.onLine;
-    if (showOffline) {
-      tilesLayer.innerHTML = '';
-      offlineSvg.style.display = 'block';
-      renderOfflineSchematicSvg(offlineSvg, width, height, pointsWithPos);
-      if (modeBadge) modeBadge.textContent = '離線示意路線圖（按座標精準繪製）';
-    } else {
-      offlineSvg.style.display = 'none';
-      if (modeBadge) modeBadge.textContent = `OpenStreetMap 互動路線圖 · Z${zoom}`;
-
-      const startTileX = Math.floor(topLeftX / TILE_SIZE);
-      const endTileX = Math.floor((topLeftX + width) / TILE_SIZE);
-      const startTileY = Math.floor(topLeftY / TILE_SIZE);
-      const endTileY = Math.floor((topLeftY + height) / TILE_SIZE);
-
-      tilesLayer.innerHTML = '';
-      mapState.tileFailedCount = 0;
-      mapState.tileLoadedCount = 0;
-      for (let tx = startTileX; tx <= endTileX; tx++) {
-        for (let ty = startTileY; ty <= endTileY; ty++) {
-          if (ty < 0 || ty >= maxTile) continue;
-          const wrappedX = ((tx % maxTile) + maxTile) % maxTile;
-          const img = document.createElement('img');
-          img.alt = '';
-          img.decoding = 'async';
-          img.style.left = `${Math.round(tx * TILE_SIZE - topLeftX)}px`;
-          img.style.top = `${Math.round(ty * TILE_SIZE - topLeftY)}px`;
-          img.src = `https://tile.openstreetmap.org/${zoom}/${wrappedX}/${ty}.png`;
-          img.addEventListener('load', () => {
-            mapState.tileLoadedCount += 1;
-          });
-          img.addEventListener('error', () => {
-            mapState.tileFailedCount += 1;
-            img.style.visibility = 'hidden';
-            if (mapState.tileLoadedCount === 0 && mapState.tileFailedCount >= 2) {
-              mapState.useOfflineSvg = true;
-              renderOsmMap(dayObj);
-            }
-          });
-          tilesLayer.appendChild(img);
-        }
-      }
-    }
-
-    // Route Polyline (chronological non-IG stops)
-    const routePts = pointsWithPos.filter((p) => !p.stop.isIg);
-    const polyPoints = routePts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    routeSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    routeSvg.innerHTML =
-      routePts.length > 1
-        ? `
-          <polyline points="${polyPoints}" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.88" />
-          <polyline points="${polyPoints}" fill="none" stroke="#1d3557" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round" />
-        `
-        : '';
-
-    // Markers
-    markersLayer.innerHTML = pointsWithPos
-      .map(({ stop, x, y }) => {
-        if (x < -40 || x > width + 40 || y < -40 || y > height + 40) return '';
-        const typeCls =
-          stop.isIg
-            ? 'is-ig'
-            : stop.type === 'highlight'
-              ? 'is-highlight'
-              : stop.type === 'food'
-                ? 'is-food'
-                : stop.type === 'shop'
-                  ? 'is-shop'
-                  : '';
-        const activeCls = mapState.activeStopId === stop.id ? 'is-active' : '';
-        return `
-          <button type="button" class="osm-marker ${typeCls} ${activeCls}" data-marker-id="${stop.id}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;" title="${escapeHtml(stop.mapLabel)}">
-            <span class="osm-pin-label">${escapeHtml(stop.mapLabel)}</span>
-            <span class="osm-pin-bubble">${escapeHtml(stop.badgeText)}</span>
-            <span class="osm-pin-stem"></span>
-          </button>`;
-      })
-      .join('');
-
-    markersLayer.querySelectorAll('[data-marker-id]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        focusMapStop(btn.getAttribute('data-marker-id'), true);
-      });
-    });
-  }
-
-  function syncSidecarMapForDay(dayObj) {
-    applyMapSidebarState();
-    const stops = getDayStops(dayObj);
-    mapState.activeStopId = null;
-    mapState.useOfflineSvg = !navigator.onLine;
-    // Defer measurement slightly so layout has painted
-    requestAnimationFrame(() => {
-      fitMapToStops(stops);
-      renderOsmMap(dayObj);
-      renderMapStopCard(stops.find((s) => !s.skipFit) || stops[0] || null);
-    });
-  }
-
-  function setupSidecarMapControls() {
-    if (mapState.initialized) return;
-    mapState.initialized = true;
-
-    const viewport = document.getElementById('osm-viewport');
-    const toggleBtn = document.getElementById('toggle-map-btn');
-    const closeBtn = document.getElementById('map-close-btn');
-    const zoomInBtn = document.getElementById('map-zoom-in');
-    const zoomOutBtn = document.getElementById('map-zoom-out');
-    const osmZoomInBtn = document.getElementById('osm-zoom-in');
-    const osmZoomOutBtn = document.getElementById('osm-zoom-out');
-    const fitBtn = document.getElementById('map-fit-btn');
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        state.mapOpen = !state.mapOpen;
-        saveState();
-        applyMapSidebarState();
-        if (state.mapOpen) {
-          const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-          requestAnimationFrame(() => renderOsmMap(dayObj));
-        }
-      });
-    }
-
-    document.querySelectorAll('.map-provider-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const provider = btn.getAttribute('data-map-provider');
-        state.mapProvider = provider;
-        if (provider === 'route' && navigator.onLine) {
-          mapState.useOfflineSvg = false;
-        }
-        saveState();
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-    });
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        state.mapOpen = false;
-        saveState();
-        applyMapSidebarState();
-      });
-    }
-
-    if (zoomInBtn) {
-      zoomInBtn.addEventListener('click', () => {
-        mapState.zoom = Math.min(18, mapState.zoom + 1);
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-    }
-
-    if (zoomOutBtn) {
-      zoomOutBtn.addEventListener('click', () => {
-        mapState.zoom = Math.max(9, mapState.zoom - 1);
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-    }
-
-    if (osmZoomInBtn) {
-      osmZoomInBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mapState.zoom = Math.min(18, mapState.zoom + 1);
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-    }
-
-    if (osmZoomOutBtn) {
-      osmZoomOutBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mapState.zoom = Math.max(9, mapState.zoom - 1);
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-    }
-
-    if (fitBtn) {
-      fitBtn.addEventListener('click', () => {
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        const stops = getDayStops(dayObj);
-        fitMapToStops(stops);
-        renderOsmMap(dayObj);
-      });
-    }
-
-    if (viewport) {
-      viewport.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.osm-marker') || e.target.closest('.osm-attribution') || e.target.closest('.osm-zoom-controls')) return;
-        mapState.dragging = true;
-        mapState.dragStartX = e.clientX;
-        mapState.dragStartY = e.clientY;
-        const wp = latLngToWorldPx(mapState.centerLat, mapState.centerLng, mapState.zoom);
-        mapState.dragStartWorldX = wp.x;
-        mapState.dragStartWorldY = wp.y;
-        viewport.setPointerCapture(e.pointerId);
-      });
-
-      viewport.addEventListener('pointermove', (e) => {
-        if (!mapState.dragging) return;
-        const dx = e.clientX - mapState.dragStartX;
-        const dy = e.clientY - mapState.dragStartY;
-        const next = worldPxToLatLng(mapState.dragStartWorldX - dx, mapState.dragStartWorldY - dy, mapState.zoom);
-        mapState.centerLat = Math.max(-85, Math.min(85, next.lat));
-        mapState.centerLng = ((next.lng + 540) % 360) - 180;
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      });
-
-      const endDrag = () => { mapState.dragging = false; };
-      viewport.addEventListener('pointerup', endDrag);
-      viewport.addEventListener('pointercancel', endDrag);
-
-      viewport.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 1 : -1;
-        const nextZoom = Math.max(9, Math.min(18, mapState.zoom + delta));
-        if (nextZoom !== mapState.zoom) {
-          mapState.zoom = nextZoom;
-          const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-          renderOsmMap(dayObj);
-        }
-      }, { passive: false });
-    }
-
-    window.addEventListener('resize', () => {
-      if (state.activeView === 'days' && state.mapOpen) {
-        const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-        renderOsmMap(dayObj);
-      }
-    });
   }
 
   function getAllMealsFlat() {
@@ -1571,10 +996,6 @@
       sec.classList.toggle('active', sec.id === `view-${viewName}`);
     });
 
-    if (viewName === 'days' && tripData && state.mapOpen) {
-      const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-      requestAnimationFrame(() => renderOsmMap(dayObj));
-    }
   }
 
   function setupNavigation() {
@@ -1613,7 +1034,6 @@
       tripData = await loadTripData();
       state.fxRate = state.fxRate || tripData.meta.defaultFxRate;
       setupNavigation();
-      setupSidecarMapControls();
       setupConverter();
       setupChecklistForm();
       setupOfflineBackupActions();
@@ -1621,22 +1041,12 @@
       registerServiceWorker();
 
       window.addEventListener('online', () => {
-        mapState.useOfflineSvg = false;
         updateOnlineStatus();
-        if (state.activeView === 'days' && state.mapOpen) {
-          const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-          renderOsmMap(dayObj);
-        }
-        showToast('已重新連線（地圖已切換至 OpenStreetMap）');
+        showToast('已重新連線');
       });
       window.addEventListener('offline', () => {
-        mapState.useOfflineSvg = true;
         updateOnlineStatus();
-        if (state.activeView === 'days' && state.mapOpen) {
-          const dayObj = tripData.days.find((d) => d.day === state.activeDay) || tripData.days[0];
-          renderOsmMap(dayObj);
-        }
-        showToast('已切換至離線模式，地圖改用座標示意圖');
+        showToast('目前離線，行程仍可瀏覽');
       });
       updateOnlineStatus();
     } catch (err) {

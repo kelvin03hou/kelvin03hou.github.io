@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokyo-2027-offline-v10';
+const CACHE_NAME = 'tokyo-2027-offline-v11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -57,7 +57,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Map tiles remain network-first and are only cached as a visual fallback.
+  // External resources remain network-first and are cached as a fallback.
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {

@@ -65,88 +65,19 @@
       <h1 class="hero-title" id="hero-title">2027 東京 6 日 5 夜新手完全行程表</h1>
       <p class="hero-subtitle" id="hero-subtitle">合併總覽版｜香港出發（1月30日–2月4日）</p>
       <p class="hero-tagline" id="hero-tagline">寺廟 × 黃昏夜景地標 × 男裝購物 × 燒肉與特色美食三選一（附預算範圍）</p>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-label">出發倒數</div>
-          <div class="hero-stat-value" id="hero-countdown">計算中…</div>
-          <div class="hero-stat-note">香港快運 UO870 / UO871</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-label">氣溫參考</div>
-          <div class="hero-stat-value" id="hero-temp">2°C–10°C</div>
-          <div class="hero-stat-note">建議洋蔥式保暖穿搭</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-label">日落時間</div>
-          <div class="hero-stat-value" id="hero-sunset">17:00–17:15</div>
-          <div class="hero-stat-note">澀谷路口 & 東京鐵塔夜景</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-label">離線存取</div>
-          <div class="hero-stat-value">100% 離線可用</div>
-          <div class="hero-stat-note">無須網路照常查閱與記帳</div>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- Main Content -->
   <main class="container">
     <!-- Daily Itinerary -->
-    <section id="view-days" class="view-section active" aria-label="每日詳細行程">
+    <section id="view-days" class="view-section active" aria-label="每日行程">
       <div class="section-heading">
-        <h2>三、每日詳細時間表與美食三選一 <span class="jp-stamp">日程</span></h2>
-        <p class="section-desc">景點・交通・時間點・OpenStreetMap 邊車地圖</p>
+        <h2>每日行程 <span class="jp-stamp">日程</span></h2>
+        <p class="section-desc">按日期查看行程，並可直接開啟目的地 Google Maps。</p>
       </div>
-      <div class="days-toolbar">
-        <div class="day-selector" id="day-selector" role="tablist" aria-label="選擇日期"></div>
-        <button type="button" class="btn btn-primary map-toggle-btn" id="toggle-map-btn">隱藏地圖邊車</button>
-      </div>
-      <div class="days-sidecar-layout" id="days-sidecar-layout">
-        <div id="day-detail-container"></div>
-        <aside class="map-sidecar" id="map-sidecar" aria-label="每日行程 OpenStreetMap 地圖">
-          <div class="map-sidecar-header">
-            <div class="map-header-title">
-              <strong id="map-day-title">Day 1 路線地圖</strong>
-              <span class="map-header-mode" id="map-mode-badge">OpenStreetMap 準備中…</span>
-            </div>
-            <div class="map-controls">
-              <button type="button" class="map-ctrl-btn" id="map-zoom-in" title="放大">＋</button>
-              <button type="button" class="map-ctrl-btn" id="map-zoom-out" title="縮小">－</button>
-              <button type="button" class="map-ctrl-btn" id="map-fit-btn" title="適配今日路線">全景</button>
-              <button type="button" class="map-ctrl-btn" id="map-close-btn" title="收合邊車">✕</button>
-            </div>
-          </div>
-          <div class="map-provider-bar" role="tablist" aria-label="地圖來源切換">
-            <button type="button" class="map-provider-btn active" data-map-provider="route">互動路線圖</button>
-            <button type="button" class="map-provider-btn" data-map-provider="gmap">Google Maps</button>
-            <button type="button" class="map-provider-btn" data-map-provider="offline">離線示意圖</button>
-          </div>
-          <div class="map-legend">
-            <span><i class="legend-dot" style="background:var(--indigo)"></i>景點／交通</span>
-            <span><i class="legend-dot" style="background:var(--vermilion)"></i>黃昏夜景重點</span>
-            <span><i class="legend-dot" style="background:var(--matcha)"></i>購物</span>
-            <span><i class="legend-dot" style="background:#9a6b2f"></i>餐飲</span>
-            <span><i class="legend-dot" style="background:var(--gold)"></i>IG 機位</span>
-          </div>
-          <div class="osm-viewport" id="osm-viewport" role="region" aria-label="互動式東京路線地圖">
-            <div class="osm-tiles-layer" id="osm-tiles-layer"></div>
-            <svg class="osm-offline-svg" id="osm-offline-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-            <svg class="osm-route-svg" id="osm-route-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-            <div class="osm-markers-layer" id="osm-markers-layer"></div>
-            <div class="osm-zoom-controls" role="group" aria-label="地圖縮放">
-              <button type="button" id="osm-zoom-in" aria-label="放大地圖" title="放大">＋</button>
-              <button type="button" id="osm-zoom-out" aria-label="縮小地圖" title="縮小">−</button>
-            </div>
-            <iframe class="gmap-iframe" id="gmap-iframe" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <div class="osm-attribution" id="osm-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</div>
-          </div>
-          <div class="map-stop-card" id="map-stop-card">
-            <div class="map-stop-card-desc">點擊地圖標記或左側行程項目，即可同步查看位置與路線。</div>
-          </div>
-        </aside>
-      </div>
+      <div class="day-selector" id="day-selector" role="tablist" aria-label="選擇日期"></div>
+      <div id="day-detail-container"></div>
     </section>
 
     <!-- View 3: Food Guide -->
