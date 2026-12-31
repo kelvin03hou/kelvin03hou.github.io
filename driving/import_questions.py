@@ -116,17 +116,43 @@ def render_booklet_a():
 
     page = document[33]
     cell_width = page.rect.width / 10
-    grid_top = 70
-    row_step = (page.rect.height - grid_top) / 10
-    cell_height = 57
+    scan = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
+    samples = memoryview(scan.samples)
+    channel_count = scan.n
+    row_counts = []
+    for y in range(scan.height):
+        start = y * scan.stride
+        row = samples[start : start + scan.width * channel_count]
+        row_counts.append(
+            sum(
+                1
+                for x in range(0, len(row), channel_count)
+                if min(row[x], row[x + 1], row[x + 2]) < 235
+            )
+        )
+
+    content_rows = []
+    for y, count in enumerate(row_counts):
+        if count <= 20:
+            continue
+        if not content_rows or y - content_rows[-1][1] > 10:
+            content_rows.append([y, y])
+        else:
+            content_rows[-1][1] = y
+
+    if len(content_rows) < 10:
+        raise ValueError("第一冊圖版無法辨認十列圖像")
+
+    content_rows = content_rows[-10:]
+    scale_y = scan.height / page.rect.height
     for figure_number in range(1, 101):
         row, column = divmod(figure_number - 1, 10)
-        row_top = grid_top + row * row_step
+        row_top, row_bottom = content_rows[row]
         rectangle = pymupdf.Rect(
             column * cell_width,
-            row_top,
+            max(0, (row_top - 4) / scale_y),
             (column + 1) * cell_width,
-            row_top + cell_height,
+            min(page.rect.height, (row_bottom + 4) / scale_y),
         )
         image_paths[figure_number] = render_figure(
             document, 34, figure_number, rectangle, "A"
