@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f2e9" />
+    <meta name="description" content="澳門駕駛理論測驗五冊專題練習，包含完整題目、圖題及本機作答紀錄。" />
+    <title>駕駛理論專題練習</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="駕駛理論專題練習首頁">
+        <span class="brand-mark" aria-hidden="true">駕</span>
+        <span class="brand-copy">
+          <strong>駕駛理論</strong>
+          <span>澳門 · 專題練習</span>
+        </span>
+      </a>
+      <div class="storage-indicator" aria-live="polite">
+        <span class="storage-dot" aria-hidden="true"></span>
+        <span id="storage-status">紀錄保存在此裝置</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div id="loading-state" class="loading-state" role="status">正在載入題庫</div>
+
+      <section id="error-state" class="error-state" hidden>
+        <h1>題庫暫時無法載入</h1>
+        <p>請透過網站網址開啟本頁，並確認題庫資料可供讀取。</p>
+      </section>
+
+      <section id="home-view" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">交通事務局題庫・第二版</p>
+            <h1>專題練習</h1>
+            <p class="page-lede">五冊原題，逐題作答。</p>
+          </div>
+          <div class="total-stat" aria-label="題庫總數">
+            <strong id="total-question-count">647</strong>
+            <span>道題目</span>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <aside class="topic-rail" aria-label="選擇專題">
+            <div class="rail-heading">
+              <h2>五冊題庫</h2>
+              <span id="booklet-count">5 個專題</span>
+            </div>
+            <nav id="topic-list" class="topic-list"></nav>
+            <p class="rail-note">作答紀錄僅儲存在目前使用的瀏覽器。</p>
+          </aside>
+
+          <div class="practice-content">
+            <section class="topic-overview" aria-labelledby="selected-topic-title">
+              <div class="topic-title-row">
+                <div class="topic-index" id="selected-topic-index">A</div>
+                <div>
+                  <p class="eyebrow" id="selected-topic-label">第一分冊</p>
+                  <h2 id="selected-topic-title">交通標誌</h2>
+                </div>
+              </div>
+              <div class="topic-facts">
+                <span><strong id="selected-topic-count">176</strong> 道原題</span>
+                <a id="source-link" href="../C_Fascicule1_TrafficSigns.pdf" target="_blank" rel="noreferrer">開啟原冊 ↗</a>
+              </div>
+            </section>
+
+            <section class="practice-launch" aria-label="開始練習">
+              <div>
+                <label for="question-count">本次題數</label>
+                <select id="question-count">
+                  <option value="10">10 題</option>
+                  <option value="20" selected>20 題</option>
+                  <option value="50">50 題</option>
+                  <option value="all">全冊</option>
+                </select>
+              </div>
+              <div class="launch-actions">
+                <button id="start-button" class="button button-primary" type="button">開始練習</button>
+                <button id="resume-button" class="button button-secondary" type="button" hidden>繼續未完成練習</button>
+              </div>
+            </section>
+
+            <section class="history-section" aria-labelledby="history-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">此裝置</p>
+                  <h2 id="history-title">作答紀錄</h2>
+                </div>
+                <button id="clear-history-button" class="text-button" type="button" hidden>清除紀錄</button>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-view" class="quiz-view" hidden>
+        <div class="quiz-toolbar">
+          <button id="back-button" class="back-button" type="button" aria-label="返回專題列表">← <span>專題列表</span></button>
+          <div class="quiz-topic-label" id="quiz-topic-label"></div>
+          <div class="quiz-clock" id="quiz-clock" aria-live="off"></div>
+        </div>
+
+        <div id="question-view">
+          <div class="progress-row">
+            <span id="question-progress-label">第 1 / 20 題</span>
+            <span id="question-progress-percent">5%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="question-progress-bar"></span></div>
+
+          <article class="question-panel" aria-labelledby="question-stem">
+            <div class="question-meta">
+              <span id="question-booklet-label">A 組・交通標誌</span>
+              <span id="question-source-number">原題 1</span>
+            </div>
+            <div id="question-images" class="question-images"></div>
+            <h1 id="question-stem"></h1>
+            <div id="answer-options" class="answer-options"></div>
+            <div id="answer-feedback" class="answer-feedback" role="status" hidden></div>
+          </article>
+
+          <div class="question-actions">
+            <button id="skip-button" class="text-button" type="button">略過本題</button>
+            <button id="next-button" class="button button-primary" type="button" hidden>下一題 →</button>
+          </div>
+        </div>
+
+        <section id="result-view" class="result-view" hidden aria-labelledby="result-title">
+          <p class="eyebrow">本次練習完成</p>
+          <h1 id="result-title">作答結果</h1>
+          <div class="result-summary">
+            <div><strong id="result-score">0 / 0</strong><span>答對題數</span></div>
+            <div><strong id="result-duration">0 分鐘</strong><span>作答時間</span></div>
+            <div><strong id="result-accuracy">0%</strong><span>正確率</span></div>
+          </div>
+          <div class="result-actions">
+            <button id="review-button" class="button button-secondary" type="button">查看錯題</button>
+            <button id="finish-button" class="button button-primary" type="button">返回專題</button>
+          </div>
+          <section id="result-review" class="review-section" aria-labelledby="review-title" hidden>
+            <h2 id="review-title">錯題回顧</h2>
+            <div id="result-wrong-list" class="review-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>題目及答案整理自交通事務局《駕駛理論測驗》第二版（2014）</span>
+      <span>紀錄只保存在此瀏覽器</span>
+    </footer>
+  </body>
+</html>
